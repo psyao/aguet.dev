@@ -56,12 +56,10 @@ final class ContactForm extends Form
             return [];
         }
 
-        $email = $this->recipients()[0] ?? null;
-
         return ['cf-turnstile-response' => [new Turnstile(
             config('services.turnstile.secret_key'),
             (string) parse_url(config('app.url'), PHP_URL_HOST),
-            $email === null ? __('site.contact.form.error') : __('site.contact.form.turnstile', ['email' => $email]),
+            __('site.contact.form.turnstile'),
         )]];
     }
 

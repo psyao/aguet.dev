@@ -197,13 +197,14 @@ it('stores a message whose Turnstile token siteverify confirms, without the toke
     Http::assertSent(fn ($request): bool => $request['secret'] === 'secret-key' && $request['response'] === 'token');
 });
 
-it('refuses a message without a Turnstile token, pointing to the owner\'s address', function () {
+it('refuses a message without a Turnstile token', function () {
     enableTurnstile();
     Http::fake();
 
     postContact()
         ->assertUnprocessable()
-        ->assertSee('La vérification anti-spam a échoué. Réessaie, ou écris-moi directement à owner@example.com.');
+        ->assertSee('La vérification anti-spam a échoué. Réessaie, avec JavaScript activé.')
+        ->assertDontSee('owner@example.com');
 
     expect(Submission::query()->count())->toBe(0);
     Http::assertNothingSent();
@@ -215,7 +216,7 @@ it('refuses a token siteverify does not confirm for this site and form', functio
 
     postContact(['cf-turnstile-response' => 'token'], locale: 'en', headers: ['Accept' => 'application/json'])
         ->assertUnprocessable()
-        ->assertJsonValidationErrors(['cf-turnstile-response' => 'The spam check failed. Try again, or write to me directly at owner@example.com.']);
+        ->assertJsonValidationErrors(['cf-turnstile-response' => 'The spam check failed. Try again, with JavaScript turned on.']);
 
     expect(Submission::query()->count())->toBe(0);
 })->with([
