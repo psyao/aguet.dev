@@ -36,7 +36,8 @@ return [
 
     /*
     | Added to Kami's front policy, never replacing it. Cloudflare Web Analytics
-    | loads its beacon from one origin and reports to another. The hashes allow
+    | loads its beacon from one origin and reports to another; Turnstile, on the
+    | contact Form, loads its script and frames its widget from a third. The hashes allow
     | the layout's inline scripts that must run before paint, and the testing-only
     | screenshot style; HomePageTest fails when one changes without its hash.
     */
@@ -44,6 +45,7 @@ return [
         'csp' => [
             'script-src' => [
                 'https://static.cloudflareinsights.com',
+                'https://challenges.cloudflare.com',
                 // layouts/app: the boot reveal, the saved colorscheme, and the screenshot mode's fonts-ready flag.
                 "'sha256-N2mGtMbi4/m0TMPn5CUM46YPYuk47P9OYy1mwmg/Puk='",
                 "'sha256-07p7upQ2Qr1HGkeCxbF9MZH6jU/sNwT7ywfkgnK5P44='",
@@ -59,6 +61,8 @@ return [
                 ] : [],
             ],
             'connect-src' => ['https://cloudflareinsights.com'],
+            // Cloudflare Turnstile's widget and challenge.
+            'frame-src' => ['https://challenges.cloudflare.com'],
         ],
         'headers' => [],
         'csp_report_uri' => null,

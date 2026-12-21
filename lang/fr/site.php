@@ -67,6 +67,7 @@ return [
             'message_placeholder' => 'Dis-moi tout…',
             'send' => 'envoyer',
             'error' => 'Le message n’est pas parti. Réessaie dans un moment.',
+            'turnstile' => 'La vérification anti-spam a échoué. Réessaie, ou écris-moi directement à :email.',
             'close' => 'Fermer',
             'cancel' => 'annuler',
         ],

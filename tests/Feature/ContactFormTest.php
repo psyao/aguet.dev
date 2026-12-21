@@ -7,6 +7,7 @@ use App\Notifications\ContactMessageReceived;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Testing\TestResponse;
@@ -162,4 +163,97 @@ it('mails nobody while the Home has no contact address', function () {
     setRecipient(null);
 
     expect(resolve(ContactForm::class)->recipients())->toBe([]);
+});
+
+/** Turns Turnstile on, as production's keys do. */
+function enableTurnstile(): void
+{
+    config(['services.turnstile' => ['site_key' => 'site-key', 'secret_key' => 'secret-key']]);
+}
+
+/**
+ * Fakes siteverify's answer for a token.
+ *
+ * @param  array<string, mixed>  $overrides
+ */
+function fakeSiteverify(array $overrides = []): void
+{
+    Http::fake(['https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response([
+        'success' => true,
+        'hostname' => parse_url(url('/'), PHP_URL_HOST),
+        'action' => 'contact',
+        ...$overrides,
+    ])]);
+}
+
+it('stores a message whose Turnstile token siteverify confirms, without the token', function () {
+    enableTurnstile();
+    fakeSiteverify();
+    Notification::fake();
+
+    postContact(['cf-turnstile-response' => 'token'])->assertRedirect(url('/').'?sent=contact_form#contact_form');
+
+    expect(Submission::sole()->data)->toBe(['subject' => 'Bonjour', 'email' => 'visitor@example.com', 'message' => 'I would like to work with you.']);
+    Http::assertSent(fn ($request): bool => $request['secret'] === 'secret-key' && $request['response'] === 'token');
+});
+
+it('refuses a message without a Turnstile token, pointing to the owner\'s address', function () {
+    enableTurnstile();
+    Http::fake();
+
+    postContact()
+        ->assertUnprocessable()
+        ->assertSee('La vérification anti-spam a échoué. Réessaie, ou écris-moi directement à owner@example.com.');
+
+    expect(Submission::query()->count())->toBe(0);
+    Http::assertNothingSent();
+});
+
+it('refuses a token siteverify does not confirm for this site and form', function (array $answer) {
+    enableTurnstile();
+    fakeSiteverify($answer);
+
+    postContact(['cf-turnstile-response' => 'token'], locale: 'en', headers: ['Accept' => 'application/json'])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['cf-turnstile-response' => 'The spam check failed. Try again, or write to me directly at owner@example.com.']);
+
+    expect(Submission::query()->count())->toBe(0);
+})->with([
+    'refused' => [['success' => false]],
+    'another hostname' => [['hostname' => 'elsewhere.example']],
+    'another action' => [['action' => 'login']],
+]);
+
+it('stores the message and logs a warning while siteverify cannot answer', function (Closure $answer) {
+    enableTurnstile();
+    Http::fake(['https://challenges.cloudflare.com/turnstile/v0/siteverify' => $answer()]);
+    Notification::fake();
+    Log::spy();
+
+    postContact(['cf-turnstile-response' => 'token'])->assertRedirect();
+
+    expect(Submission::query()->count())->toBe(1);
+    Log::shouldHaveReceived('warning')->once();
+})->with([
+    'a server error' => [fn () => Http::response('', 503)],
+    'no connection' => [fn () => Http::failedConnection()],
+]);
+
+it('logs a warning in production while Turnstile has no keys', function () {
+    app()->detectEnvironment(fn (): string => 'production');
+    Notification::fake();
+    Log::spy();
+
+    postContact()->assertRedirect();
+
+    expect(Submission::query()->count())->toBe(1);
+    Log::shouldHaveReceived('warning')->once();
+});
+
+it('renders the Turnstile box only while Turnstile has its keys', function () {
+    $this->get('/')->assertDontSee('data-turnstile', false);
+
+    enableTurnstile();
+
+    $this->get('/')->assertSee('data-turnstile data-sitekey="site-key"', false);
 });

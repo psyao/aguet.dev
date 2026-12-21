@@ -4,7 +4,9 @@ namespace App\Forms;
 
 use App\ContentTypes\Home;
 use App\Notifications\ContactMessageReceived;
+use App\Rules\Turnstile;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Log;
 use Psyao\Kami\Content\Entry;
 use Psyao\Kami\Forms\Form;
 use Psyao\Kami\Forms\Submission;
@@ -36,6 +38,36 @@ final class ContactForm extends Form
             'email' => ['required', 'email:rfc', 'max:'.self::MAX_EMAIL],
             'message' => ['required', 'string', 'max:'.self::MAX_MESSAGE],
         ];
+    }
+
+    /**
+     * The Turnstile token, a Visitor check whose value Kami never stores. Off,
+     * with a warning in production, while `services.turnstile` lacks a key.
+     *
+     * @return array<string, list<Turnstile>>
+     */
+    public function checks(): array
+    {
+        if (! self::isTurnstileEnabled()) {
+            if (app()->isProduction()) {
+                Log::warning('Turnstile is off: TURNSTILE_SITE_KEY or TURNSTILE_SECRET_KEY is not set.');
+            }
+
+            return [];
+        }
+
+        $email = $this->recipients()[0] ?? null;
+
+        return ['cf-turnstile-response' => [new Turnstile(
+            config('services.turnstile.secret_key'),
+            (string) parse_url(config('app.url'), PHP_URL_HOST),
+            $email === null ? __('site.contact.form.error') : __('site.contact.form.turnstile', ['email' => $email]),
+        )]];
+    }
+
+    public static function isTurnstileEnabled(): bool
+    {
+        return filled(config('services.turnstile.site_key')) && filled(config('services.turnstile.secret_key'));
     }
 
     /**

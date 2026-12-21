@@ -66,6 +66,7 @@ return [
             'message_placeholder' => 'Tell me everything…',
             'send' => 'send',
             'error' => 'The message didn’t go through. Try again in a moment.',
+            'turnstile' => 'The spam check failed. Try again, or write to me directly at :email.',
             'close' => 'Close',
             'cancel' => 'cancel',
         ],
