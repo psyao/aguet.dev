@@ -47,4 +47,11 @@ return [
         'token' => env('CLOUDFLARE_ANALYTICS_TOKEN'),
     ],
 
+    // Cloudflare Turnstile on the contact Form (App\Rules\Turnstile). Either
+    // key unset => no widget and no check, as in local and CI.
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+    ],
+
 ];

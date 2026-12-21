@@ -68,6 +68,12 @@
                     <p class="cf-error" id="message-error">{{ $message }}</p>
                 @enderror
 
+                {{-- Cloudflare Turnstile, rendered by contact-form.js once the modal
+                     opens: invisible unless Cloudflare asks for a challenge. --}}
+                @if (\App\Forms\ContactForm::isTurnstileEnabled())
+                    <div class="cf-check" data-turnstile data-sitekey="{{ config('services.turnstile.site_key') }}"></div>
+                @endif
+
                 <div class="cf-actions">
                     <button type="submit" class="tui-btn primary">
                         <span>{{ __('site.contact.form.send') }}</span>

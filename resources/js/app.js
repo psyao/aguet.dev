@@ -10,7 +10,7 @@
      block, rendered by the Blade layout for the current locale only.
    The page is fully functional without this script (progressive enhancement). */
 
-import { initContactForm, resetContactForm } from './contact-form';
+import { initContactForm, prepareContactCheck, resetContactForm } from './contact-form';
 import { initEasterEggs } from './easter-eggs';
 
 const CFG = (() => {
@@ -341,6 +341,7 @@ const contact = {
     const active = document.activeElement;
     this.trigger = active && active !== document.body ? active : $('[data-contact-open]');
     this.isOpen = true;
+    prepareContactCheck();
     showDialog(document.getElementById('contact-modal'), true, '#cmdk', () => {
       const panel = document.getElementById('contact-modal-panel');
       return panel && ($('[data-contact-focus]', panel) || tabbable(panel)[0] || panel);

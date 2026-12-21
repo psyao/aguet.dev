@@ -4,6 +4,51 @@
    the app bundle: no inline script and no eval, so the front's CSP holds.
    Without JavaScript the form posts a full page, and the page shows the result. */
 
+// Cloudflare Turnstile, when the form holds its box (both keys set): its
+// script loads the first time the modal opens, so no other page view reaches
+// Cloudflare. The widget stays invisible unless Cloudflare asks for a
+// challenge, and adds its token to the form as `cf-turnstile-response`. A token
+// serves once: the widget gets a new one after every answer. Until it has one,
+// the submit button waits; a widget that fails lets the visitor send, and the
+// server's refusal names the address to write to instead.
+const check = { box: null, id: null };
+
+export function prepareContactCheck() {
+  const box = document.querySelector('#contact_form [data-turnstile]');
+  if (!box || check.box) return;
+  check.box = box;
+  setCheckReady(false);
+
+  const script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async = true;
+  script.addEventListener('load', () => {
+    check.id = window.turnstile.render(box, {
+      sitekey: box.dataset.sitekey,
+      action: 'contact',
+      appearance: 'interaction-only',
+      language: document.documentElement.lang || 'auto',
+      callback: () => setCheckReady(true),
+      'expired-callback': () => setCheckReady(false),
+      'error-callback': () => setCheckReady(true),
+    });
+  });
+  script.addEventListener('error', () => setCheckReady(true));
+  document.head.append(script);
+}
+
+function setCheckReady(ready) {
+  const button = document.querySelector('#contact_form [type="submit"]');
+  if (button) button.disabled = !ready;
+}
+
+// After any answer: the token was spent, so the widget fetches a new one.
+function renewCheck() {
+  if (check.id === null) return;
+  setCheckReady(false);
+  window.turnstile.reset(check.id);
+}
+
 export function initContactForm() {
   const form = document.getElementById('contact_form');
   const status = document.getElementById('contact_form-status');
@@ -43,6 +88,7 @@ export function initContactForm() {
       showFailure(status, form.dataset.error);
     } finally {
       button.disabled = false;
+      renewCheck();
     }
   });
 }
