@@ -26,6 +26,9 @@
 /public/robots.txt
 /public/sitemap.xml
 /public/sitemaps
+# Published by kami:install on every deploy: Kami's front script and Livewire's assets
+/public/vendor/kami
+/public/vendor/livewire
 # Filament's published assets — regenerate on deploy: php artisan filament:assets:publish
 /public/css/filament
 /public/js/filament
