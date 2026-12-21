@@ -15,9 +15,11 @@ Each task has one guide, the source of truth: open it before acting, and follow 
 | Start a type (`kami:make:type Name`, `--singleton`, `--global-set`, `--taxonomy`) | `vendor/psyao/kami/docs/guide/content-types.md#declaring-a-type` |
 | Declare a type with no URL (`$routable = false`) or a Singleton (`Home::entry()`) | `vendor/psyao/kami/docs/guide/content-types.md#types-with-no-url` |
 | Let editors order a type by hand (`$orderable = true`, `Entry::query()->ordered()`) | `vendor/psyao/kami/docs/guide/content-types.md#types-ordered-by-hand` |
+| Filter or sort Entries on a Field (`->filterable()`, `->sortable()`, `whereField()`, `orderByField()`) | `vendor/psyao/kami/docs/guide/content-types.md#listing-on-a-field` |
 | Put a type's Entries in a tree (`$hierarchical = true`, `parent` on `SaveEntry`, `Term::ancestors()`) | `vendor/psyao/kami/docs/guide/content-types.md#hierarchical-types` |
 | Hold values shown across the Site in a Global Set (`Footer::entry()`), or read `SiteSettings` | `vendor/psyao/kami/docs/guide/content-types.md#global-sets` |
 | Link Entries with `Entries`, or classify them with a Taxonomy and `Terms` | `vendor/psyao/kami/docs/guide/content-types.md#relations` |
+| Put Blocks in rich text (`kami:make:block Name`, `kami.blocks`, `RichText::blocks()`, Kami's `Image` and `Video`), rename or drop one (`ContentMigrator::renameBlock()`, `renameBlockField()`, `dropBlock()`) | `vendor/psyao/kami/docs/guide/blocks.md` |
 | Hold repeated or grouped values in one Field (`Repeater`, `Group`) | `vendor/psyao/kami/docs/guide/content-types.md#repeaters-and-groups` |
 | Change a declared model: rename or drop a Field or type, flip `$translatable` (`ContentMigrator`), or fix content model drift | `vendor/psyao/kami/docs/guide/content-types.md#schema-changes` |
 | Replace a type's admin form or table (`EntryForm`, `EntryTable`), or add a Field type or an admin page | `vendor/psyao/kami/docs/guide/content-types.md#in-the-admin` |
@@ -28,8 +30,11 @@ Each task has one guide, the source of truth: open it before acting, and follow 
 | Act on selected rows, or add a row, header or bulk action of your own writing through a core action | `vendor/psyao/kami/docs/guide/content-types.md#your-own-actions` |
 | React to content changes with Content events | `vendor/psyao/kami/docs/guide/publishing.md#reacting-to-content` |
 | Store or delete an image or a document (`SaveMedia`, `DeleteMedia`), write its alt text, change what the library accepts, or pre-generate and prune Conversions (`kami:media:warm`, `kami:media:prune`) | `vendor/psyao/kami/docs/guide/media.md` |
+| Declare a Menu (`kami.menus`, `kami-menus` labels), render it (`<x-kami::menu>`, `Kami::menu()`), or write its items from code (`SaveMenuItem`, `MoveMenuItem`, `DeleteMenuItem`) | `vendor/psyao/kami/docs/guide/menus.md` |
+| Redirect an old address, a WordPress `?p=` link or gone content (`SaveRedirect`, `DeleteRedirect`, the `Redirect` model) | `vendor/psyao/kami/docs/guide/redirects.md` |
 | Add a Locale, or understand Translations, Fallback and `lang` | `vendor/psyao/kami/docs/guide/multilingual.md` |
 | Render a type, write its view, override `render()`, place `Kami::routes()` or localise error pages (`Kami::exceptions()`) | `vendor/psyao/kami/docs/guide/routing-and-rendering.md` |
+| Render a page with the site's own Livewire components or Inertia pages, on a cached page and under the front CSP | `vendor/psyao/kami/docs/guide/front-stacks.md` |
 | Cache a fragment (`Kami::remember()`), keep a page out of the page cache (`Kami::withoutPageCache()`), make it stale after a change Kami cannot see (`Kami::flushCache()`, `kami:cache:clear`), serve it before Laravel boots (the `public/index.php` line) or turn it off | `vendor/psyao/kami/docs/guide/page-cache.md` |
 | Give pages their head (`<x-kami::seo />`, `Kami::seo()`), write a Meta title, description, Social image or Hidden from search engines, change a type's `summary()`, `socialImage()` or `$ogType`, keep a Site out of search engines or open it to them (`KAMI_INDEXABLE`), or own or fix `robots.txt` | `vendor/psyao/kami/docs/guide/seo.md` |
 | Load from another origin, extend the front CSP, or weigh an option that weakens it | `vendor/psyao/kami/docs/guide/security.md` |
@@ -42,7 +47,7 @@ Each task has one guide, the source of truth: open it before acting, and follow 
 | Deploy again, update Kami, or ship a changed Prefix or Locale | `vendor/psyao/kami/docs/guide/deployment.md#later-deploys` |
 | Measure a page's cached and uncached server time against the budgets (`kami:bench`) | `vendor/psyao/kami/docs/guide/deployment.md#measuring-page-speed` |
 | Run Kami's Scheduled tasks and the site's own (`Kami::schedule()`, `kami:tick`, a server's crontab, the planner URL `kami:tick:url`, visits) | `vendor/psyao/kami/docs/guide/scheduler.md` |
-| Let visitors write to the site and mail it to the owner (`kami:make:form`, `kami.forms`, a `Form`'s `rules()`, `recipients()` and `notification()`, `<x-kami::form>`, `<x-kami::form.errors>`, `Kami::form()->sent()`, `StoreSubmission`, `SubmissionStored`, `SubmissionReceived`, `kami:forms:deliver`) | `vendor/psyao/kami/docs/guide/forms.md` |
+| Let visitors write to the site and mail it to the owner (`kami:make:form`, `kami.forms`, a `Form`'s `rules()`, `recipients()` and `notification()`, `<x-kami::form>`, `<x-kami::form.errors>`, `Kami::form()->sent()`, `StoreSubmission`, `SubmitForm` from a Livewire action, `SubmissionStored`, `SubmissionReceived`, `kami:forms:deliver`) | `vendor/psyao/kami/docs/guide/forms.md` |
 | Decide whether something can run on the host (cron, queue, mail over SMTP, Node, PHP limits) | `vendor/psyao/kami/docs/guide/hosting.md` |
 | Understand why Kami works the way it does | `vendor/psyao/kami/docs/adr/` |
 

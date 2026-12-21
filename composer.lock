@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1b2f18f25661cea2f316a8ce4c882cc4",
+    "content-hash": "86e07a12fc92efef1b14e0bb186b1672",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -526,16 +526,16 @@
         },
         {
             "name": "composer/class-map-generator",
-            "version": "1.9.1",
+            "version": "1.9.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/class-map-generator.git",
-                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a"
+                "reference": "f94b5ff2f0f70221317dbd375fee6462b179893d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/9369ec81fa9c31e5e971966898dda6007bb58a0a",
-                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a",
+                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/f94b5ff2f0f70221317dbd375fee6462b179893d",
+                "reference": "f94b5ff2f0f70221317dbd375fee6462b179893d",
                 "shasum": ""
             },
             "require": {
@@ -579,7 +579,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/class-map-generator/issues",
-                "source": "https://github.com/composer/class-map-generator/tree/1.9.1"
+                "source": "https://github.com/composer/class-map-generator/tree/1.9.2"
             },
             "funding": [
                 {
@@ -591,8 +591,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T10:38:23+00:00",
-            "published-time": "2026-12-14T10:50:02+00:00"
+            "time": "2026-12-20T13:29:42+00:00",
+            "published-time": "2026-12-20T13:31:14+00:00"
         },
         {
             "name": "composer/pcre",
@@ -2217,16 +2217,16 @@
         },
         {
             "name": "intervention/gif",
-            "version": "5.0.3",
+            "version": "5.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Intervention/gif.git",
-                "reference": "59f422d64056ff3819a5594bf9491ab34297b189"
+                "reference": "4272dd31ce84d6f31c31ff6c7e6b63092fe84336"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Intervention/gif/zipball/59f422d64056ff3819a5594bf9491ab34297b189",
-                "reference": "59f422d64056ff3819a5594bf9491ab34297b189",
+                "url": "https://api.github.com/repos/Intervention/gif/zipball/4272dd31ce84d6f31c31ff6c7e6b63092fe84336",
+                "reference": "4272dd31ce84d6f31c31ff6c7e6b63092fe84336",
                 "shasum": ""
             },
             "require": {
@@ -2264,7 +2264,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Intervention/gif/issues",
-                "source": "https://github.com/Intervention/gif/tree/5.0.3"
+                "source": "https://github.com/Intervention/gif/tree/5.0.5"
             },
             "funding": [
                 {
@@ -2280,21 +2280,21 @@
                     "type": "ko_fi"
                 }
             ],
-            "time": "2026-12-13T08:29:13+00:00",
-            "published-time": "2026-12-13T08:30:33+00:00"
+            "time": "2026-12-19T15:06:42+00:00",
+            "published-time": "2026-12-20T08:49:16+00:00"
         },
         {
             "name": "intervention/image",
-            "version": "4.4.3",
+            "version": "4.4.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Intervention/image.git",
-                "reference": "659a5cd661cc323467b141178940b6714ab80629"
+                "reference": "ff4599273639b3ac36123f3d4b5cf76db210a1bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Intervention/image/zipball/659a5cd661cc323467b141178940b6714ab80629",
-                "reference": "659a5cd661cc323467b141178940b6714ab80629",
+                "url": "https://api.github.com/repos/Intervention/image/zipball/ff4599273639b3ac36123f3d4b5cf76db210a1bd",
+                "reference": "ff4599273639b3ac36123f3d4b5cf76db210a1bd",
                 "shasum": ""
             },
             "require": {
@@ -2341,7 +2341,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Intervention/image/issues",
-                "source": "https://github.com/Intervention/image/tree/4.4.3"
+                "source": "https://github.com/Intervention/image/tree/4.4.4"
             },
             "funding": [
                 {
@@ -2357,8 +2357,8 @@
                     "type": "ko_fi"
                 }
             ],
-            "time": "2026-12-03T15:25:38+00:00",
-            "published-time": "2026-12-05T07:10:56+00:00"
+            "time": "2026-12-19T08:42:43+00:00",
+            "published-time": "2026-12-19T08:44:46+00:00"
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
@@ -5133,33 +5133,33 @@
         },
         {
             "name": "psyao/kami",
-            "version": "v0.9.1",
+            "version": "v0.10.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psyao/kami.git",
-                "reference": "6d47f32d4c6caf71817eb1955116d1f2fbd1a9b1"
+                "reference": "1920df735276a6465901e64e4efa73c4ef631a30"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psyao/kami/zipball/6d47f32d4c6caf71817eb1955116d1f2fbd1a9b1",
-                "reference": "6d47f32d4c6caf71817eb1955116d1f2fbd1a9b1",
+                "url": "https://api.github.com/repos/psyao/kami/zipball/1920df735276a6465901e64e4efa73c4ef631a30",
+                "reference": "1920df735276a6465901e64e4efa73c4ef631a30",
                 "shasum": ""
             },
             "require": {
                 "ext-fileinfo": "*",
                 "ext-xmlwriter": "*",
-                "filament/filament": "^5.10.2",
+                "filament/filament": "^5.12.7",
                 "intervention/image": "^4.2",
-                "laravel/framework": "^13.32",
-                "league/commonmark": "^2.8.1",
+                "laravel/framework": "^13.46",
+                "league/commonmark": "^2.10.9",
                 "php": "^8.5",
                 "spatie/laravel-package-tools": "^1.93",
-                "ueberdosis/tiptap-php": "^2.2"
+                "ueberdosis/tiptap-php": "^2.2.1"
             },
             "require-dev": {
-                "brianium/paratest": "<7.28.0",
                 "driftingly/rector-laravel": "^2.7",
                 "evilmartians/lefthook": "^2.2",
+                "inertiajs/inertia-laravel": "^3.0",
                 "larastan/larastan": "^3.13",
                 "laravel/boost": "^2.10",
                 "laravel/pint": "^1.32",
@@ -5205,8 +5205,8 @@
                 "issues": "https://github.com/psyao/kami/issues",
                 "source": "https://github.com/psyao/kami"
             },
-            "time": "2026-11-13T19:37:30+00:00",
-            "published-time": "2026-11-13T19:37:46+00:00"
+            "time": "2026-12-21T18:59:48+00:00",
+            "published-time": "2026-12-21T19:00:09+00:00"
         },
         {
             "name": "ramsey/collection",
