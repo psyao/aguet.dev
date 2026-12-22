@@ -52,7 +52,7 @@ function renewCheck() {
 export function initContactForm() {
   const form = document.getElementById('contact_form');
   const status = document.getElementById('contact_form-status');
-  const button = form && form.querySelector('[type="submit"]');
+  const button = form?.querySelector('[type="submit"]');
   if (!form || !status || !button) return;
 
   form.addEventListener('submit', async (event) => {
@@ -151,8 +151,8 @@ function showErrors(form, errors) {
 
 // Removes the errors of an earlier attempt, the page's own included.
 function clearErrors(form) {
-  form.querySelectorAll('.kami-form-errors, .cf-error').forEach((el) => el.remove());
-  form.querySelectorAll('.cf-field.is-invalid').forEach((box) => box.classList.remove('is-invalid'));
+  form.querySelectorAll('.kami-form-errors, .cf-error').forEach((el) => { el.remove(); });
+  form.querySelectorAll('.cf-field.is-invalid').forEach((box) => { box.classList.remove('is-invalid'); });
   form.querySelectorAll('[aria-invalid]').forEach((field) => {
     field.removeAttribute('aria-invalid');
     field.removeAttribute('aria-describedby');

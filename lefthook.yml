@@ -16,6 +16,9 @@ pre-commit:
       glob: "**/*.php"
       run: vendor/bin/pint {staged_files}
       stage_fixed: true
+    - name: biome # linter only: its formatter would rewrite the compact style
+      glob: "{resources/js,resources/css}/**/*.{js,css}"
+      run: pnpm exec biome lint --error-on-warnings {staged_files}
 
 pre-push:
   piped: true

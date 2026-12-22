@@ -9,7 +9,7 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 // Shared NORMAL-mode guard: no eggs while typing or while a layer is open.
 function blocked(e) {
   const tgt = e.target;
-  if (tgt && tgt.closest && (tgt.matches('input,textarea,select') || tgt.closest('[contenteditable]'))) return true;
+  if (tgt?.closest && (tgt.matches('input,textarea,select') || tgt.closest('[contenteditable]'))) return true;
   return ui.cmdk.isOpen || ui.contact.isOpen;
 }
 
@@ -120,7 +120,7 @@ function startRain() {
     ctx.fillStyle = 'rgba(3,7,5,0.08)'; // fade trail
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = color;
-    ctx.font = FONT + 'px monospace';
+    ctx.font = `${FONT}px monospace`;
     for (let i = 0; i < drops.length; i++) {
       const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
       ctx.fillText(ch, i * FONT, drops[i] * FONT);
