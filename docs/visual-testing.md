@@ -74,9 +74,9 @@ light print theme — none of which a screenshot could assert anyway.
 
 Baselines were generated on:
 
-- OS: macOS 26.6.2 (Darwin 25.6.0)
-- Playwright: 1.64.1
-- Chromium: Chrome for Testing 156.0.8078.4 (playwright chromium v1248)
+- OS: macOS 27.2.1 (Darwin 27.2.0)
+- Playwright: 1.65.2
+- Chromium: Chrome for Testing 159.0.8154.6 (playwright chromium v1255)
 
 A different browser build re-renders text/anti-aliasing differently and will fail
 the diffs. The suite runs in one fixed local environment (not CI). Regenerate
