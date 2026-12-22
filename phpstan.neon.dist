@@ -13,6 +13,4 @@ parameters:
         - routes
     excludePaths:
         - bootstrap/cache
-        # Its 54 errors go with the file: #38 deletes both it and this line.
-        - app/Console/Commands/ImportVelox.php
     checkModelProperties: true
