@@ -6,7 +6,9 @@ use App\ContentTypes\Project;
 use Database\Seeders\HomeSeeder;
 use Database\Seeders\ProjectSeeder;
 use Database\Seeders\SkillGroupSeeder;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Psyao\Kami\Content\Actions\SaveEntry;
 use Psyao\Kami\Content\Entry;
@@ -73,6 +75,17 @@ class HomePageTest extends TestCase
         $response->assertOk();
         $response->assertSee('Full-stack web developer', false);
         $response->assertSee('lang="en"', false);
+    }
+
+    /** Through the HTTP kernel: the test client trims the slash. */
+    public function test_a_trailing_slash_answers_one_redirect_to_the_english_home(): void
+    {
+        foreach (['/en/', '/EN/'] as $path) {
+            $response = resolve(Kernel::class)->handle(Request::create(url('/').$path));
+
+            $this->assertSame(301, $response->getStatusCode(), $path);
+            $this->assertSame(url('/en'), url($response->headers->get('Location')), $path);
+        }
     }
 
     public function test_home_sends_a_content_security_policy(): void
