@@ -2850,16 +2850,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.15",
+            "version": "2.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
                 "shasum": ""
             },
             "require": {
@@ -2896,7 +2896,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "autoload": {
@@ -2949,8 +2949,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T04:09:16+00:00",
-            "published-time": "2026-12-18T04:16:28+00:00"
+            "time": "2026-12-22T01:44:06+00:00",
+            "published-time": "2026-12-22T01:50:10+00:00"
         },
         {
             "name": "league/config",
@@ -3778,16 +3778,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.16.0",
+            "version": "3.16.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c"
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
-                "reference": "17cc63d03fd9ccef4e72e5c6f9bfe884f3d3467c",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/c4507bf22f272f3d632e77322a5e17a86f1de766",
+                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766",
                 "shasum": ""
             },
             "require": {
@@ -3876,8 +3876,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-17T21:43:21+00:00",
-            "published-time": "2026-12-17T21:57:37+00:00"
+            "time": "2026-12-21T21:25:25+00:00",
+            "published-time": "2026-12-21T21:38:54+00:00"
         },
         {
             "name": "nette/php-generator",
@@ -5133,16 +5133,16 @@
         },
         {
             "name": "psyao/kami",
-            "version": "v0.10.3",
+            "version": "v0.10.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psyao/kami.git",
-                "reference": "1920df735276a6465901e64e4efa73c4ef631a30"
+                "reference": "682649cc64adaf73cf487da6b45b2cb76a1826b4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psyao/kami/zipball/1920df735276a6465901e64e4efa73c4ef631a30",
-                "reference": "1920df735276a6465901e64e4efa73c4ef631a30",
+                "url": "https://api.github.com/repos/psyao/kami/zipball/682649cc64adaf73cf487da6b45b2cb76a1826b4",
+                "reference": "682649cc64adaf73cf487da6b45b2cb76a1826b4",
                 "shasum": ""
             },
             "require": {
@@ -5151,7 +5151,7 @@
                 "filament/filament": "^5.12.7",
                 "intervention/image": "^4.2",
                 "laravel/framework": "^13.46",
-                "league/commonmark": "^2.10.9",
+                "league/commonmark": "^2.11.1",
                 "php": "^8.5",
                 "spatie/laravel-package-tools": "^1.93",
                 "ueberdosis/tiptap-php": "^2.2.1"
@@ -5205,8 +5205,8 @@
                 "issues": "https://github.com/psyao/kami/issues",
                 "source": "https://github.com/psyao/kami"
             },
-            "time": "2026-12-21T18:59:48+00:00",
-            "published-time": "2026-12-21T19:00:09+00:00"
+            "time": "2026-12-22T11:57:50+00:00",
+            "published-time": "2026-12-22T11:58:09+00:00"
         },
         {
             "name": "ramsey/collection",

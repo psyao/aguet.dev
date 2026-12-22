@@ -10,8 +10,8 @@ set -euo pipefail   # exit on error, treat unset vars as errors, catch pipe fail
 #
 # Velox's social image answers 200 while its file is still served from
 # public/storage, then the 301 to Kami's Conversion once the Velox cleanup
-# (#28 decision 7) deletes it. Herd's nginx answers robots.txt with a 404 and
-# ignores public/.htaccess, which redirects `/en/` to `/en`: replay against Apache.
+# (#28 decision 7) deletes it. Pass the site's own APP_URL, scheme included: Kami
+# redirects to it.
 
 shopt -s extglob
 
@@ -27,6 +27,7 @@ INVENTORY='
 /en                                                             200 -
 /en/                                                            301 /en
 /EN                                                             301 /en
+/EN/                                                            301 /en
 /sitemap.xml                                                    200 -
 /robots.txt                                                     200 -
 /up                                                             200 -
