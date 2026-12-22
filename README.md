@@ -217,7 +217,7 @@ production. See [docs/visual-testing.md](docs/visual-testing.md).
 
 ## Local setup
 
-Requirements: PHP 8.5+, Composer, Node 24+, pnpm 11, a running MySQL server.
+Requirements: PHP 8.5+, Composer, Node 24+, pnpm 11+, a running MySQL server.
 
 ```bash
 # 1. Install dependencies

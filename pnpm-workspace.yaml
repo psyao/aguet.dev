@@ -1,0 +1,4 @@
+# pnpm reads these here only: since v11 it takes nothing but registry and
+# auth settings from .npmrc.
+engineStrict: true
+ignoreScripts: true
