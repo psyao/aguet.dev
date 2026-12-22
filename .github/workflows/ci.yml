@@ -62,5 +62,14 @@ jobs:
       - name: Check code style (Pint)
         run: vendor/bin/pint --test
 
+      - name: Analyse (Larastan)
+        run: vendor/bin/phpstan analyse --no-progress --error-format=github
+
+      - name: Check refactorings (Rector)
+        run: vendor/bin/rector --dry-run --no-progress-bar
+
+      - name: Lint the front end (Biome)
+        run: pnpm run lint
+
       - name: Run tests
         run: php artisan test
