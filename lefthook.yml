@@ -19,6 +19,9 @@ pre-commit:
     - name: biome # linter only: its formatter would rewrite the compact style
       glob: "{resources/js,resources/css}/**/*.{js,css}"
       run: pnpm exec biome lint --error-on-warnings {staged_files}
+    - name: claude hooks # a hook that blocks a good command, or lets a bad one through, costs every session
+      glob: ".claude/hooks/*"
+      run: bash .claude/hooks/no-piped-gates.test.sh
 
 pre-push:
   piped: true
