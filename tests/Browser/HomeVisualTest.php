@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // Full-page visual baselines of the CURRENT terminal design (FR/EN, desktop +
 // mobile). Run against /?screenshot=1 so animations are frozen, the clock/year
 // are static, and the real JetBrains Mono font is restored over Pest's Arial

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
 | The messages the contact Form can show, in French: Laravel ships English only,
 | and the rest of its messages fall back to it. The attributes also label the

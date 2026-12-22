@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Psyao\Kami\Forms\Submission;
 
 // Contact-modal open-state baselines. Mirrors the cmdk pattern: open the modal

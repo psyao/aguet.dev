@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications;
 
 use App\Forms\ContactForm;
@@ -19,7 +21,7 @@ use Psyao\Kami\Forms\SubmissionReceived;
  */
 class ContactMessageReceived extends Notification
 {
-    public function __construct(private ContactForm $form, private Submission $submission) {}
+    public function __construct(private readonly ContactForm $form, private readonly Submission $submission) {}
 
     /** @return list<string> */
     public function via(object $notifiable): array
@@ -31,7 +33,7 @@ class ContactMessageReceived extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new SubmissionReceived($this->form, $this->submission))->toMail($notifiable);
+        return new SubmissionReceived($this->form, $this->submission)->toMail($notifiable);
     }
 
     public function toKChat(object $notifiable): KChatMessage

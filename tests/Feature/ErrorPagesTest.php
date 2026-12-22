@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -9,9 +11,9 @@ uses(RefreshDatabase::class);
 
 function assertThemedErrorPage(int $status, string $codeText): void
 {
-    Route::get('/__test-throw-'.$status, fn () => abort($status));
+    Route::get('/__test-throw-' . $status, fn () => abort($status));
 
-    $response = test()->get('/__test-throw-'.$status);
+    $response = test()->get('/__test-throw-' . $status);
 
     $response->assertStatus($status);
     $response->assertSee($codeText, false);

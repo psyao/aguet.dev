@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // Screenshot mode (?screenshot=1, testing-only) must settle the page into a
 // deterministic state so visual baselines are stable.
 

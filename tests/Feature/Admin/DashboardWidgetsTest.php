@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\ContentTypes\Project;
 use App\Filament\Widgets\StatsOverview;
 use App\Models\User;

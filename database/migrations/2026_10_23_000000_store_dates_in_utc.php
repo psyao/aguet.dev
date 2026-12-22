@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
@@ -27,7 +29,7 @@ return new class extends Migration
 
         // One UPDATE per table, every column set at once, so no ON UPDATE CURRENT_TIMESTAMP column overwrites itself.
         foreach ($columns as $table => $cols) {
-            DB::update("UPDATE `{$table}` SET ".$cols->map(fn (object $c): string => "`{$c->col}` = CONVERT_TZ(`{$c->col}`, '+00:00', @@global.time_zone)")->implode(', '));
+            DB::update("UPDATE `{$table}` SET " . $cols->map(fn (object $c): string => "`{$c->col}` = CONVERT_TZ(`{$c->col}`, '+00:00', @@global.time_zone)")->implode(', '));
         }
     }
 

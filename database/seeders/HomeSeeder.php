@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\ContentTypes\Home;
@@ -20,7 +22,7 @@ class HomeSeeder extends Seeder
      */
     public function run(): void
     {
-        if (Home::entry() !== null) {
+        if (Home::entry() instanceof Entry) {
             return;
         }
 

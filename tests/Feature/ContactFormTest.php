@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\ContentTypes\Home;
 use App\Forms\ContactForm;
 use App\Notifications\Channels\KChatChannel;
@@ -35,7 +37,7 @@ function postContact(array $fields = [], string $locale = 'fr', array $headers =
             'subject' => 'Bonjour',
             'email' => 'visitor@example.com',
             'message' => 'I would like to work with you.',
-            '_kami_origin' => Home::entry()->id.':'.$locale,
+            '_kami_origin' => Home::entry()->id . ':' . $locale,
             ...$fields,
         ]);
 }
@@ -43,7 +45,7 @@ function postContact(array $fields = [], string $locale = 'fr', array $headers =
 it('stores a valid message and sends the visitor back to the Home with the modal open', function () {
     Notification::fake();
 
-    postContact()->assertRedirect(url('/').'?sent=contact_form#contact_form');
+    postContact()->assertRedirect(url('/') . '?sent=contact_form#contact_form');
 
     expect(Submission::sole())
         ->form->toBe('contact_form')
@@ -96,7 +98,7 @@ it('renders the Home with the modal closed and the form ready', function () {
         ->assertDontSee('data-contact-autoopen', false)
         ->assertSee('id="contact_form"', false)
         ->assertSee('name="subject"', false)
-        ->assertSee('maxlength="'.ContactForm::MAX_MESSAGE.'"', false);
+        ->assertSee('maxlength="' . ContactForm::MAX_MESSAGE . '"', false);
 });
 
 it('sends kChat nothing while no webhook is configured', function () {
@@ -144,7 +146,7 @@ it('delivers the card with its link to the Submission and records both deliverie
     $card = fn ($request): array => $request['attachments'][0];
     Http::assertSent(fn ($request): bool => $request->url() === 'https://kchat.test/hook'
         && $card($request)['title'] === 'New contact message'
-        && str_contains($card($request)['text'], url('/admin/submissions/'.Submission::sole()->getKey()))
+        && str_contains($card($request)['text'], url('/admin/submissions/' . Submission::sole()->getKey()))
         && collect($card($request)['fields'])->firstWhere('title', 'Subject')['value'] === "Hi @\u{200B}channel");
     $this->assertDatabaseCount('kami_form_deliveries', 2)
         ->assertDatabaseMissing('kami_form_deliveries', ['delivered_at' => null]);
@@ -191,7 +193,7 @@ it('stores a message whose Turnstile token siteverify confirms, without the toke
     fakeSiteverify();
     Notification::fake();
 
-    postContact(['cf-turnstile-response' => 'token'])->assertRedirect(url('/').'?sent=contact_form#contact_form');
+    postContact(['cf-turnstile-response' => 'token'])->assertRedirect(url('/') . '?sent=contact_form#contact_form');
 
     expect(Submission::sole()->data)->toBe(['subject' => 'Bonjour', 'email' => 'visitor@example.com', 'message' => 'I would like to work with you.']);
     Http::assertSent(fn ($request): bool => $request['secret'] === 'secret-key' && $request['response'] === 'token');

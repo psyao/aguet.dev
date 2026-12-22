@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -14,7 +16,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('contact_messages', function (Blueprint $table) {
+        Schema::table('contact_messages', function (Blueprint $table): void {
             $table->timestamp('kchat_notified_at')->nullable()->after('notify_attempts');
             $table->unsignedInteger('kchat_notify_attempts')->default(0)->after('kchat_notified_at');
 
@@ -32,7 +34,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('contact_messages', function (Blueprint $table) {
+        Schema::table('contact_messages', function (Blueprint $table): void {
             $table->dropIndex(['kchat_notified_at', 'kchat_notify_attempts']);
             $table->dropColumn(['kchat_notified_at', 'kchat_notify_attempts']);
         });

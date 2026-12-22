@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // French 404 baseline: an unknown path renders aguet's own self-contained
 // errors/404 view, answered through Kami's fallback route under its CSP.
 

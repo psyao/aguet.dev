@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications\Channels;
 
 use Illuminate\Notifications\Notification;
@@ -42,14 +44,14 @@ class KChatChannel
             // Connection/timeout/TLS errors (ConnectionException) carry the
             // URL/host in their message — never re-expose it. Keep only the
             // exception class as a hint.
-            throw new RuntimeException('kChat webhook request failed: '.class_basename($e));
+            throw new RuntimeException('kChat webhook request failed: ' . class_basename($e));
         }
 
         if ($response->failed()) {
             // Carry status + a short body excerpt for diagnosis — never the URL.
             throw new RuntimeException(
-                'kChat webhook returned HTTP '.$response->status().': '
-                .substr((string) $response->body(), 0, 200)
+                'kChat webhook returned HTTP ' . $response->status() . ': '
+                . substr((string) $response->body(), 0, 200)
             );
         }
     }

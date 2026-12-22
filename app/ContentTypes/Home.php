@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\ContentTypes;
 
 use Illuminate\Contracts\View\View;
@@ -47,7 +49,7 @@ final class Home extends Singleton
      * aguet's own home view, its language switch built from the Entry's URL in each Locale.
      */
     #[\Override]
-    public function render(Entry $entry): View|Response
+    public function render(Entry $entry): View | Response
     {
         $homeUrls = collect(array_keys(config('kami.sites.default.locales')))
             ->mapWithKeys(fn (string $locale): array => [$locale => $entry->url($locale)])

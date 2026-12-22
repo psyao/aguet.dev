@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Console\Commands;
 
 use App\ContentTypes\Home;
@@ -269,11 +271,11 @@ final class ImportVelox extends Command
      * @param  array<string, ?string>|string|null  $value
      * @return array<string, string>
      */
-    private function perLocale(array|string|null $value): array
+    private function perLocale(array | string | null $value): array
     {
         $byLocale = is_array($value) ? $value : [$this->defaultLocale() => $value];
 
-        return array_filter($byLocale, fn (?string $text): bool => filled($text));
+        return array_filter($byLocale, filled(...));
     }
 
     /** @return list<string> The Site's Locales, the default one first. */

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\ContentTypes\Home;
 use App\ContentTypes\Project;
 use App\ContentTypes\SkillGroup;

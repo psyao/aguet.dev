@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications\Channels;
 
 /**
@@ -92,7 +94,7 @@ class KChatMessage
 
         if ($this->linkUrl !== null) {
             $label = $this->linkLabel ?? 'Open';
-            $text = trim($text."\n\n[".$label.']('.$this->linkUrl.')');
+            $text = trim($text . "\n\n[" . $label . '](' . $this->linkUrl . ')');
         }
 
         $attachment = array_filter([
@@ -100,7 +102,7 @@ class KChatMessage
             'title' => $this->title,
             'fields' => $this->fields,
             'text' => $text,
-        ], fn ($v) => $v !== '' && $v !== []);
+        ], fn (string | array $v): bool => $v !== '' && $v !== []);
 
         return ['attachments' => [$attachment]];
     }

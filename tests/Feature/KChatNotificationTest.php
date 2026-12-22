@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Forms\ContactForm;
 use App\Notifications\Channels\KChatChannel;
 use App\Notifications\ContactMessageReceived;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // ⌘K command-palette open-state baseline. Open it by clicking the chrome's
 // ".kbtn" button (wired to $store.cmdk.open() in partials/chrome.blade.php) —
 // more reliable than a synthetic Ctrl+K chord in headless Chromium.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use Database\Seeders\HomeSeeder;
@@ -28,7 +30,7 @@ class StatusbarTest extends TestCase
             // WCAG 2.5.3: accessible name is content-derived (visible mode + sr-only
             // description) so it always contains the visible text — no reordering aria-label.
             ->assertSee('data-mode', false)
-            ->assertSee('<span class="visually-hidden"> — '.__('site.footer.palette').'</span>', false)
+            ->assertSee('<span class="visually-hidden"> — ' . __('site.footer.palette') . '</span>', false)
             ->assertDontSee(':aria-label="mode', false);
     }
 
@@ -42,7 +44,7 @@ class StatusbarTest extends TestCase
         ]);
 
         $res = $this->get('/')->assertOk();
-        $res->assertSee('href="https://github.com/psyao/aguet.dev/commit/'.$sha.'"', false);
+        $res->assertSee('href="https://github.com/psyao/aguet.dev/commit/' . $sha . '"', false);
         $res->assertSee('rel="noopener noreferrer"', false);
         $res->assertSee('feat: ship the thing', false);
         // The page is cached: app.js computes the relative date and the year from these hooks.
