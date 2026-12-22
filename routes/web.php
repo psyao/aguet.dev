@@ -32,4 +32,11 @@ Route::get('/storage/media/{ulid}/aguet-dev-1200.webp', function (): RedirectRes
     return redirect($url, 301);
 })->where('ulid', '[0-9A-Za-z]{26}');
 
+// The privacy policy. In Kami's `kami` group rather than `web`: the Locale comes from the
+// URL and Kami's headers apply, with no session, so the page sets no cookie either.
+Route::middleware('kami')->withoutMiddleware('web')->group(function (): void {
+    Route::view('/privacy', 'privacy')->name('privacy');
+    Route::view('/en/privacy', 'privacy')->name('privacy.en');
+});
+
 Kami::routes();

@@ -71,6 +71,7 @@ return [
             'turnstile' => 'The spam check failed. Try again, with JavaScript turned on.',
             'close' => 'Close',
             'cancel' => 'cancel',
+            'privacy' => 'How I handle your data',
         ],
     ],
 
@@ -106,6 +107,13 @@ return [
         'palette' => 'Open the command palette',
         'commit' => 'Latest deployment',
         'repo' => 'view repository',
+    ],
+
+    'privacy' => [
+        'title' => 'Privacy policy',
+        'description' => 'What data aguet.dev processes, why, and how long it is kept.',
+        'back' => '← back to the site',
+        'switch' => 'Read in English',
     ],
 
     'errors' => [

@@ -72,6 +72,7 @@ return [
             'turnstile' => 'La vérification anti-spam a échoué. Réessaie, avec JavaScript activé.',
             'close' => 'Fermer',
             'cancel' => 'annuler',
+            'privacy' => 'Comment je traite tes données',
         ],
     ],
 
@@ -107,6 +108,13 @@ return [
         'palette' => 'Ouvrir la palette de commandes',
         'commit' => 'Dernier déploiement',
         'repo' => 'voir le dépôt',
+    ],
+
+    'privacy' => [
+        'title' => 'Politique de confidentialité',
+        'description' => 'Quelles données aguet.dev traite, pourquoi, et combien de temps elles sont gardées.',
+        'back' => '← retour au site',
+        'switch' => 'Lire en français',
     ],
 
     'errors' => [
