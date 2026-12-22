@@ -81,10 +81,10 @@ class KChatMessage
     public static function neutralize(string $value): string
     {
         // Insert a zero-width space after an @ that starts a token.
-        $value = preg_replace('/(^|\s)@/u', "$1@\u{200B}", $value);
+        $value = (string) preg_replace('/(^|\s)@/u', "$1@\u{200B}", $value);
 
         // Escape Markdown control chars (breaks links, code, emphasis, quotes, tables).
-        return preg_replace('/([\\\\`*_~\[\]()>|#])/u', '\\\\$1', $value);
+        return (string) preg_replace('/([\\\\`*_~\[\]()>|#])/u', '\\\\$1', $value);
     }
 
     /** @return array{attachments: list<array<string, mixed>>} */

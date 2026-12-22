@@ -51,8 +51,8 @@ final class Home extends Singleton
     #[\Override]
     public function render(Entry $entry): View | Response
     {
-        $homeUrls = collect(array_keys(config('kami.sites.default.locales')))
-            ->mapWithKeys(fn (string $locale): array => [$locale => $entry->url($locale)])
+        $homeUrls = collect(array_keys(config()->array('kami.sites.default.locales')))
+            ->mapWithKeys(fn (int | string $locale): array => [$locale => $entry->url((string) $locale)])
             ->filter()
             ->all();
 

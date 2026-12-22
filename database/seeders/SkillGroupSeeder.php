@@ -58,6 +58,7 @@ class SkillGroupSeeder extends Seeder
         $save = resolve(SaveEntry::class);
 
         foreach ($groups as $data) {
+            /** @var array<string, array{fr: string, en: string}> $translated */
             $translated = Arr::only($data, ['text', 'note']);
 
             $group = $save->handle(SkillGroup::class, [

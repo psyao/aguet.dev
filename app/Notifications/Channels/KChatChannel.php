@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Notifications\Channels;
 
+use App\Notifications\ContactMessageReceived;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -27,7 +28,7 @@ class KChatChannel
             throw new RuntimeException('kChat webhook URL is missing or invalid.');
         }
 
-        /** @var KChatMessage $message */
+        /** @var ContactMessageReceived $notification The only notification sent through this channel. */
         $message = $notification->toKChat($notifiable);
 
         try {

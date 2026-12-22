@@ -38,16 +38,21 @@ class ContactMessageReceived extends Notification
 
     public function toKChat(object $notifiable): KChatMessage
     {
-        $data = $this->submission->data;
-
         return (new KChatMessage)
             ->title('New contact message')
             ->color('#3ecf8e')
             ->link('Open in the admin', route('filament.admin.resources.submissions.view', $this->submission))
-            ->body(Str::limit((string) ($data['message'] ?? ''), 500))
-            ->field('Subject', (string) ($data['subject'] ?? ''))
-            ->field('From', (string) ($data['email'] ?? ''))
-            ->field('Application', (string) config('app.name'))
+            ->body(Str::limit($this->submitted('message'), 500))
+            ->field('Subject', $this->submitted('subject'))
+            ->field('From', $this->submitted('email'))
+            ->field('Application', config()->string('app.name'))
             ->field('Environment', app()->environment());
+    }
+
+    private function submitted(string $field): string
+    {
+        $value = $this->submission->data[$field] ?? null;
+
+        return is_string($value) ? $value : '';
     }
 }

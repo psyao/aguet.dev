@@ -131,6 +131,7 @@ class ProjectSeeder extends Seeder
         $save = resolve(SaveEntry::class);
 
         foreach ($projects as $data) {
+            /** @var array<string, array{fr: string, en: string}> $translated */
             $translated = Arr::only($data, ['client', 'role', 'summary']);
 
             $project = $save->handle(Project::class, [

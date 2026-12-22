@@ -58,8 +58,8 @@ final class ContactForm extends Form
         }
 
         return ['cf-turnstile-response' => [new Turnstile(
-            config('services.turnstile.secret_key'),
-            (string) parse_url(config('app.url'), PHP_URL_HOST),
+            config()->string('services.turnstile.secret_key'),
+            (string) parse_url(config()->string('app.url'), PHP_URL_HOST),
             __('site.contact.form.turnstile'),
         )]];
     }
@@ -77,9 +77,9 @@ final class ContactForm extends Form
      */
     public function recipients(): array
     {
-        $email = Entry::query()->ofType(Home::class)->withUnpublished()->first()?->contact_email;
+        $email = Entry::query()->ofType(Home::class)->withUnpublished()->first()?->getAttribute('contact_email');
 
-        return filled($email) ? [$email] : [];
+        return is_string($email) && filled($email) ? [$email] : [];
     }
 
     public function replyTo(): string

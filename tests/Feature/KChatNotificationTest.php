@@ -74,6 +74,7 @@ it('redacts the url when the request throws a connection error', function () {
         sendCard('https://secret.test/hook');
         $this->fail('Expected the channel to throw.');
     } catch (Throwable $e) {
-        expect($e->getMessage())->not->toContain('secret.test');
+        expect($e->getMessage())->not->toContain('secret.test')
+            ->and($e->getPrevious())->toBeNull();
     }
 });

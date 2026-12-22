@@ -19,13 +19,18 @@ return new class extends Migration
         }
 
         // Run under the old session zone, it would shift the dates a second time instead.
-        if (DB::selectOne('SELECT @@session.time_zone AS zone')->zone !== '+00:00') {
+        /** @var object{zone: string} $session */
+        $session = DB::selectOne('SELECT @@session.time_zone AS zone');
+
+        if ($session->zone !== '+00:00') {
             throw new RuntimeException("Set the connection's 'timezone' to '+00:00' before converting its dates.");
         }
 
-        $columns = collect(DB::select(
+        /** @var list<object{name: string, col: string}> $timestamps */
+        $timestamps = DB::select(
             "SELECT table_name AS name, column_name AS col FROM information_schema.columns WHERE table_schema = DATABASE() AND data_type = 'timestamp'"
-        ))->groupBy('name');
+        );
+        $columns = collect($timestamps)->groupBy('name');
 
         // One UPDATE per table, every column set at once, so no ON UPDATE CURRENT_TIMESTAMP column overwrites itself.
         foreach ($columns as $table => $cols) {
