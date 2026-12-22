@@ -84,6 +84,9 @@
                         <span>{{ __('site.contact.form.cancel') }}</span>
                     </button>
                 </div>
+
+                {{-- A new tab: leaving the page would lose the draft. --}}
+                <p class="cf-privacy"><a href="{{ route($locale === 'en' ? 'privacy.en' : 'privacy') }}" target="_blank" rel="noopener">{{ __('site.contact.form.privacy') }}</a></p>
             </x-kami::form>
 
             {{-- A live region present, empty, from the page load: the script fills it.

@@ -231,7 +231,7 @@ class HomePageTest extends TestCase
 
     public function test_every_inline_script_and_style_is_allowed_by_the_csp(): void
     {
-        foreach (['/' => 200, '/en' => 200, '/?screenshot=1' => 200, '/nope' => 404] as $path => $status) {
+        foreach (['/' => 200, '/en' => 200, '/?screenshot=1' => 200, '/privacy' => 200, '/nope' => 404] as $path => $status) {
             $response = $this->get($path)->assertStatus($status);
             $csp = (string) $response->headers->get('Content-Security-Policy');
 
@@ -395,6 +395,7 @@ class HomePageTest extends TestCase
         $this->assertSame('Person', $schema['@type']);
         $this->assertSame('Steve Aguet', $schema['name']);
         $this->assertSame('Développeur web full-stack — région lémanique', $schema['jobTitle']);
+        $this->assertSame('Je conçois, développe et fais évoluer des plateformes Laravel sur mesure.', $schema['description']);
         $this->assertSame(url('/'), $schema['url']);
         $this->assertIsList($schema['sameAs']);
         $this->assertSame([

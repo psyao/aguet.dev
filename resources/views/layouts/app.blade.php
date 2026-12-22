@@ -86,6 +86,7 @@
             '@type' => 'Person',
             'name' => 'Steve Aguet',
             'jobTitle' => strip_tags((string) $content->hero_role),
+            'description' => $content->hero_subtitle?->text(),
             'url' => url()->current(),
             'sameAs' => array_values(array_filter([
                 $content->contact_linkedin,
