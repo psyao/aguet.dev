@@ -260,8 +260,7 @@ Shared hosting with SSH and Composer is enough: no Node, no queue worker, no cro
 to `main` runs the GitHub Actions pipeline described in [DEPLOY.md](DEPLOY.md): CI builds
 the front-end assets, rsyncs the release with a fresh `.env`, then runs
 [`scripts/deploy.sh`](scripts/deploy.sh) on the server (`composer install`, maintenance
-mode, `storage:link`, `kami:install`, `app:import:velox` on the Switch-over release,
-`kami:media:warm`, `optimize`, then `up`). The document root points at
+mode, `storage:link`, `kami:install`, `kami:media:warm`, `optimize`, then `up`). The document root points at
 **`public/`**, with `APP_ENV=production` and `APP_DEBUG=false`.
 
 Kami's scheduled tasks (contact delivery retries, retention, the sitemap) run in its Tick:

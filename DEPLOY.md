@@ -80,21 +80,10 @@ These are the platform facts the pipeline is built around — useful to understa
 | `DEPLOY_PORT` | No | SSH port — defaults to `22` |
 | `DOPPLER_TOKEN` | If using Doppler | Service token for the production config |
 
-The production Doppler config holds `ADMIN_EMAIL`, the existing administrator's email:
-the Switch-over's `deploy.sh` fails without it, and `kami:install --email` grants that
-User the `administrator` Role. It also holds `KAMI_TICK_TOKEN` (from
-`php artisan kami:tick:url`), which replaces `CRON_TOKEN`.
+The production Doppler config holds `KAMI_TICK_TOKEN` (from `php artisan kami:tick:url`).
 
-`app:import:velox` runs once, at the Switch-over: it exits 0 without writing as soon as
-Kami holds a Velox key. A Switch-over whose import failed (a count mismatch, MFA, an
-item) leaves the site at 503 with some keys written, so **never re-run that deploy**: a
-second run would pass the guard and bring the site up unchecked. Roll back to the last
-Velox commit instead (#28 decision 8), fix the cause, and replay by hand with
-`php artisan app:import:velox --again` before the next Switch-over.
-
-Right after the Switch-over's `up`, `scripts/replay-urls.sh https://aguet.dev` replays the
-public URL inventory (#28 decision 6) and exits 1 on any status or `Location` that
-changed (its header says why it needs Apache).
+After a deploy, `scripts/replay-urls.sh https://aguet.dev` replays the public URL inventory
+(#28 decision 6) and exits 1 on any status or `Location` that changed.
 
 **Repository secrets** — `Settings → Secrets and variables → Actions → Secrets`:
 
@@ -166,8 +155,6 @@ The pipeline is built to limit the blast radius of a supply-chain compromise (a 
 ```bash
 php artisan up
 ```
-
-The Switch-over release is the exception: from `kami:install` on, its `STAY_DOWN` flag skips the `up`, so a failed step keeps the site at 503 rather than show Kami half-installed or half-imported. Do not bring it up by hand: roll back as described under [Secrets & variables](#secrets--variables).
 
 Caveat the trap can't fix: `kami:install` runs the migrations (`migrate --force`); if one failed partway, the schema may be partially applied. The site will be back up, but you may need to SSH in and reconcile the migration state by hand.
 
