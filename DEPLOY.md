@@ -61,7 +61,7 @@ These are the platform facts the pipeline is built around — useful to understa
 | **`.env` source** | `deploy.yml` → *Generate .env* | Template uses **Doppler** (`doppler secrets download`). If you don't use Doppler, replace this step — e.g. compose `.env` from GitHub secrets, or decrypt a committed `.env` via `php artisan env:decrypt`. The `.env` must end up in `release/.env` before the rsync. |
 | **Notifications** | `deploy.yml` → `notify` job + `notify-kchat` | Template posts to **Kchat** (Infomaniak chat). Swap the composite for Slack/Discord/etc., or remove the `notify` job entirely. |
 | **pnpm version** | `package.json` `packageManager` field | Set e.g. `"packageManager": "pnpm@11.x.y"`. `setup-stack` reads it (no `version:` is hardcoded). |
-| **Node version** | `setup-stack/action.yml` | Template uses Node 24. |
+| **Node version** | `.node-version` | Read by both `ci.yml` and `setup-stack/action.yml`. |
 | **CI gating** | `deploy.yml` `on:` | Template triggers on every push to `main` and relies on branch protection (see note below). |
 
 > **CI gating:** the deploy workflow triggers on every push to `main`. It assumes **branch protection** requires your CI (lint + tests) to pass before a merge into `main` is allowed. Make sure `main` is protected against direct pushes (including from admins), or deploys fire ungated. Alternatively, gate deploy behind a `workflow_run` on your CI workflow.
