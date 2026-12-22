@@ -45,7 +45,7 @@ runs:
     - name: Setup Node.js
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        node-version: '24'
+        node-version-file: .node-version   # same file as CI, so assets ship as tested
         cache: 'pnpm'   # caches the pnpm STORE keyed on pnpm-lock.yaml — deterministic
                         # (replaces caching node_modules, which is non-deterministic)
 
