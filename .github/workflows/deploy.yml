@@ -21,19 +21,54 @@ permissions:
 concurrency:
   group: deploy
   cancel-in-progress: false
+  # Keep every waiting run: by default a new one cancels the one already waiting,
+  # so a stale run could drop the latest commit's deploy, then skip itself.
+  queue: max
 
 jobs:
+  # ───────────────────────────────────────────────────────────────────────────
+  # GATE — skips a commit that is no longer the tip of main. CI runs can finish out
+  # of order, and the older commit would otherwise deploy over the newer one.
+  # ───────────────────────────────────────────────────────────────────────────
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Skip the whole pipeline when CI failed/cancelled — build and deploy cascade off.
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    outputs:
+      stale: ${{ steps.tip.outputs.stale }}
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+          disable-sudo: true
+
+      - name: Compare with the tip of main
+        id: tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          TIP="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$HEAD_SHA" = "$TIP" ]; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Deploy skipped: $HEAD_SHA is no longer the tip of main ($TIP)."
+          fi
+
   # ───────────────────────────────────────────────────────────────────────────
   # BUILD — runs all untrusted third-party code (composer/pnpm deps, Vite build).
   # Holds no secrets: DOPPLER_TOKEN and DEPLOY_SSH_KEY do NOT exist in this job, so a
   # compromised build dependency cannot reach them.
   # ───────────────────────────────────────────────────────────────────────────
   build:
+    needs: gate
+    if: ${{ needs.gate.outputs.stale == 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Skip the whole pipeline when CI failed/cancelled — deploy and notify both
-    # need build, so they cascade off too.
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -193,12 +228,13 @@ jobs:
             "bash '$DEPLOY_PATH/scripts/deploy.sh' '$DEPLOY_PHP_BIN'"
 
   # ───────────────────────────────────────────────────────────────────────────
-  # NOTIFY — always runs. Reports overall outcome, including a build-stage failure
-  # that would skip the deploy job and otherwise send no notification.
+  # NOTIFY — runs unless the gate found the commit stale. Reports overall outcome,
+  # including a build-stage failure that would skip the deploy job and otherwise send
+  # no notification.
   # ───────────────────────────────────────────────────────────────────────────
   notify:
-    needs: [build, deploy]
-    if: always()
+    needs: [gate, build, deploy]
+    if: ${{ always() && needs.gate.outputs.stale != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
