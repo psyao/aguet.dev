@@ -25,6 +25,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory;
+
     use HasKamiMfa;
     use HasKamiRoles;
     use Notifiable;
