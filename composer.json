@@ -13,7 +13,10 @@
         "psyao/kami": "^0.10.3"
     },
     "require-dev": {
+        "driftingly/rector-laravel": "^2.7",
+        "evilmartians/lefthook": "^2.2",
         "fakerphp/faker": "^1.23",
+        "larastan/larastan": "^3.13",
         "laravel/boost": "^2.10",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
@@ -22,7 +25,9 @@
         "nunomaduro/collision": "^8.6",
         "pestphp/pest": "^5",
         "pestphp/pest-plugin-browser": "^5",
-        "phpunit/phpunit": "^13"
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpunit/phpunit": "^13",
+        "rector/rector": "^2.8"
     },
     "autoload": {
         "psr-4": {
@@ -49,6 +54,7 @@
             "Composer\\Config::disableProcessTimeout",
             "pnpm exec concurrently -c \"#c4b5fd,#fb7185,#fdba74\" \"php artisan queue:listen --tries=1 --timeout=0\" \"php artisan pail --timeout=0\" \"pnpm dev\" --names=queue,logs,vite --kill-others"
         ],
+        "analyse": "phpstan analyse",
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
@@ -62,7 +68,8 @@
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi",
-            "@php artisan filament:upgrade"
+            "@php artisan filament:upgrade",
+            "@php -r \"is_dir('.git') && is_file('vendor/bin/lefthook') && passthru('vendor/bin/lefthook install');\""
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",

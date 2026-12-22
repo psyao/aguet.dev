@@ -1,0 +1,18 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+
+# Kami's level, with no baseline. An `ignoreErrors` entry names its identifier and path, with a comment saying why.
+parameters:
+    level: max
+    paths:
+        - app
+        - bootstrap
+        - config
+        - database
+        - routes
+    excludePaths:
+        - bootstrap/cache
+        # Its 54 errors go with the file: #38 deletes both it and this line.
+        - app/Console/Commands/ImportVelox.php
+    checkModelProperties: true
