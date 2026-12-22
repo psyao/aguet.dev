@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications\Channels;
 
 /**
@@ -79,10 +81,10 @@ class KChatMessage
     public static function neutralize(string $value): string
     {
         // Insert a zero-width space after an @ that starts a token.
-        $value = preg_replace('/(^|\s)@/u', "$1@\u{200B}", $value);
+        $value = (string) preg_replace('/(^|\s)@/u', "$1@\u{200B}", $value);
 
         // Escape Markdown control chars (breaks links, code, emphasis, quotes, tables).
-        return preg_replace('/([\\\\`*_~\[\]()>|#])/u', '\\\\$1', $value);
+        return (string) preg_replace('/([\\\\`*_~\[\]()>|#])/u', '\\\\$1', $value);
     }
 
     /** @return array{attachments: list<array<string, mixed>>} */
@@ -92,7 +94,7 @@ class KChatMessage
 
         if ($this->linkUrl !== null) {
             $label = $this->linkLabel ?? 'Open';
-            $text = trim($text."\n\n[".$label.']('.$this->linkUrl.')');
+            $text = trim($text . "\n\n[" . $label . '](' . $this->linkUrl . ')');
         }
 
         $attachment = array_filter([
@@ -100,7 +102,7 @@ class KChatMessage
             'title' => $this->title,
             'fields' => $this->fields,
             'text' => $text,
-        ], fn ($v) => $v !== '' && $v !== []);
+        ], fn (string | array $v): bool => $v !== '' && $v !== []);
 
         return ['attachments' => [$attachment]];
     }

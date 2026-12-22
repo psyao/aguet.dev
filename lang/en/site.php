@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
 | UI chrome strings (EN). Editorial content (hero, about, projects, contact
 | lead) lives in the database and is edited in Filament — not here.

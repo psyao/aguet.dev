@@ -1,0 +1,32 @@
+# Installed by `composer install` once the site is a Git repository. Staged files on commit, the whole project on push.
+# gitleaks comes from outside Composer: `brew install gitleaks`.
+glob_matcher: doublestar # `**/` also matches no directory: `app/**/*.php` takes `app/User.php`
+
+pre-commit:
+  piped: true # in order: a secret stops the commit before Rector and Pint touch anything
+  jobs:
+    - name: gitleaks
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    - name: rector
+      glob: "{app,bootstrap,config,database,routes}/**/*.php" # rector.php's paths: tests are left as written
+      exclude: "bootstrap/cache/**"
+      run: vendor/bin/rector process {staged_files}
+      stage_fixed: true
+    - name: pint # after Rector, to format what it wrote
+      glob: "**/*.php"
+      run: vendor/bin/pint {staged_files}
+      stage_fixed: true
+    - name: biome # linter only: its formatter would rewrite the compact style
+      glob: "{resources/js,resources/css}/**/*.{js,css}"
+      run: pnpm exec biome lint --error-on-warnings {staged_files}
+    - name: claude hooks # a hook that blocks a good command, or lets a bad one through, costs every session
+      glob: ".claude/hooks/*"
+      run: bash .claude/hooks/no-piped-gates.test.sh
+
+pre-push:
+  piped: true
+  jobs:
+    - name: analyse
+      run: vendor/bin/phpstan analyse
+    - name: test
+      run: php artisan test # the visual suite stays out: too slow for a push

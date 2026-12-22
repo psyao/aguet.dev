@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature;
 
 use App\ContentTypes\Project;
@@ -34,7 +36,7 @@ class HomePageTest extends TestCase
         $response->assertOk();
         $response->assertSee('Développeur web full-stack', false);
         $response->assertSee('cvci', false);                 // project legend
-        $response->assertSee('href="'.url('/en').'"', false); // language switch
+        $response->assertSee('href="' . url('/en') . '"', false); // language switch
     }
 
     public function test_french_home_renders_the_home_entry_texts(): void
@@ -62,10 +64,10 @@ class HomePageTest extends TestCase
     public function test_language_switch_goes_between_both_homes(): void
     {
         $this->get('/en')
-            ->assertSee('href="'.url('/').'" hreflang="fr"', false)  // chrome switch
-            ->assertSee('<a class="seg r" href="'.url('/').'"', false); // statusbar switch
+            ->assertSee('href="' . url('/') . '" hreflang="fr"', false)  // chrome switch
+            ->assertSee('<a class="seg r" href="' . url('/') . '"', false); // statusbar switch
 
-        $this->get('/')->assertSee('<a class="seg r" href="'.url('/en').'"', false);
+        $this->get('/')->assertSee('<a class="seg r" href="' . url('/en') . '"', false);
     }
 
     public function test_english_home_renders(): void
@@ -81,7 +83,7 @@ class HomePageTest extends TestCase
     public function test_a_trailing_slash_answers_one_redirect_to_the_english_home(): void
     {
         foreach (['/en/', '/EN/'] as $path) {
-            $response = resolve(Kernel::class)->handle(Request::create(url('/').$path));
+            $response = resolve(Kernel::class)->handle(Request::create(url('/') . $path));
 
             $this->assertSame(301, $response->getStatusCode(), $path);
             $this->assertSame(url('/en'), url($response->headers->get('Location')), $path);
@@ -141,19 +143,19 @@ class HomePageTest extends TestCase
             $html = $this->get($path)->assertOk()->getContent();
 
             foreach ([
-                '<title>'.$head['title'].'</title>',
-                '<meta name="description" content="'.$head['description'].'">',
-                '<link rel="canonical" href="'.$head['url'].'">',
-                '<link rel="alternate" hreflang="fr" href="'.url('/').'">',
-                '<link rel="alternate" hreflang="en" href="'.url('/en').'">',
-                '<link rel="alternate" hreflang="x-default" href="'.url('/').'">',
+                '<title>' . $head['title'] . '</title>',
+                '<meta name="description" content="' . $head['description'] . '">',
+                '<link rel="canonical" href="' . $head['url'] . '">',
+                '<link rel="alternate" hreflang="fr" href="' . url('/') . '">',
+                '<link rel="alternate" hreflang="en" href="' . url('/en') . '">',
+                '<link rel="alternate" hreflang="x-default" href="' . url('/') . '">',
                 '<meta property="og:type" content="website">',
                 '<meta property="og:site_name" content="aguet.dev">',
-                '<meta property="og:title" content="'.$head['title'].'">',
-                '<meta property="og:description" content="'.$head['description'].'">',
-                '<meta property="og:url" content="'.$head['url'].'">',
-                '<meta property="og:locale" content="'.$head['locale'].'">',
-                '<meta property="og:locale:alternate" content="'.$head['alternate'].'">',
+                '<meta property="og:title" content="' . $head['title'] . '">',
+                '<meta property="og:description" content="' . $head['description'] . '">',
+                '<meta property="og:url" content="' . $head['url'] . '">',
+                '<meta property="og:locale" content="' . $head['locale'] . '">',
+                '<meta property="og:locale:alternate" content="' . $head['alternate'] . '">',
                 '<meta name="twitter:card" content="summary">',
             ] as $tag) {
                 $this->assertSame(1, substr_count($html, $tag), "{$path}: {$tag}");
@@ -236,7 +238,7 @@ class HomePageTest extends TestCase
             preg_match_all('#<(script|style)(?![^>]*\bsrc=)(?![^>]*type="application/(?:ld\+)?json")[^>]*>(.*?)</\1>#s', $response->getContent(), $inline, PREG_SET_ORDER);
 
             foreach ($inline as [, $tag, $body]) {
-                $hash = "'sha256-".base64_encode(hash('sha256', $body, true))."'";
+                $hash = "'sha256-" . base64_encode(hash('sha256', $body, true)) . "'";
                 $this->assertStringContainsString($hash, $csp, "{$path}: an inline <{$tag}> lacks its hash in config/kami.php");
             }
         }
@@ -303,13 +305,13 @@ class HomePageTest extends TestCase
             ->assertSeeInOrder(['Cœur Laravel', '(6)', '<span>PHP</span><span>Laravel</span><span>Filament</span><span>Eloquent</span><span>Blade</span><span>Livewire</span>'], false)
             ->assertSeeInOrder(['Intégration &amp; automatisation', 'Bases de données', 'Frontend', 'Langues'], false)
             ->assertSee('<span>FR (natif) · EN (pro) · DE (notions)</span>', false)
-            ->assertSee('<b>5</b> '.__('site.skills.groups_word', [], 'fr').' · <b>16</b> '.__('site.skills.tech_word', [], 'fr').' · là où je fais la différence ▸ <span class="accent">Intégration &amp; automatisation</span>', false);
+            ->assertSee('<b>5</b> ' . __('site.skills.groups_word', [], 'fr') . ' · <b>16</b> ' . __('site.skills.tech_word', [], 'fr') . ' · là où je fais la différence ▸ <span class="accent">Intégration &amp; automatisation</span>', false);
 
         $this->get('/en')->assertOk()
             ->assertSeeInOrder(['Laravel core', '(6)', '<span>PHP</span><span>Laravel</span><span>Filament</span><span>Eloquent</span><span>Blade</span><span>Livewire</span>'], false)
             ->assertSeeInOrder(['Integration &amp; automation', 'Databases', 'Front-end', 'Languages'], false)
             ->assertSee('<span>FR (native) · EN (professional) · DE (basics)</span>', false)
-            ->assertSee('<b>5</b> '.__('site.skills.groups_word', [], 'en').' · <b>16</b> '.__('site.skills.tech_word', [], 'en').' · where I make the difference ▸ <span class="accent">Integration &amp; automation</span>', false);
+            ->assertSee('<b>5</b> ' . __('site.skills.groups_word', [], 'en') . ' · <b>16</b> ' . __('site.skills.tech_word', [], 'en') . ' · where I make the difference ▸ <span class="accent">Integration &amp; automation</span>', false);
     }
 
     public function test_command_palette_lists_the_projects_in_both_languages(): void
@@ -325,7 +327,7 @@ class HomePageTest extends TestCase
 
     private function legend(string $slug): string
     {
-        return '<span class="slash">~/projects/</span><b>'.$slug.'</b>';
+        return '<span class="slash">~/projects/</span><b>' . $slug . '</b>';
     }
 
     public function test_contact_links_render_from_database(): void

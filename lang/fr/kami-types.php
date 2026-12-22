@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 $inlineMarkdown = '*mot* = accent vert · **mot** = gras.';
 
 return [
@@ -7,7 +9,7 @@ return [
         'label' => 'Page d’accueil',
         'plural' => 'Accueil',
         'fields' => [
-            'hero_title' => ['label' => 'Titre', 'help' => $inlineMarkdown.' Un retour à la ligne = saut de ligne.'],
+            'hero_title' => ['label' => 'Titre', 'help' => $inlineMarkdown . ' Un retour à la ligne = saut de ligne.'],
             'hero_subtitle' => ['label' => 'Sous-titre', 'help' => $inlineMarkdown],
             'hero_role' => ['label' => 'Rôle (ligne « whoami »)'],
             'hero_location' => ['label' => 'Localisation'],

@@ -77,7 +77,7 @@ async function typeInto(el, text, cps) {
   el.classList.remove('typing');
 }
 function revealNow() {
-  $$('.boot-hide').forEach((el) => el.classList.add('in'));
+  $$('.boot-hide').forEach((el) => { el.classList.add('in'); });
   $$('.type').forEach((el) => { if (el.dataset.type) el.textContent = el.dataset.type; });
   const c = $('.hero .cline'); if (c) c.classList.add('in');
   document.documentElement.classList.remove('boot');
@@ -91,7 +91,7 @@ async function boot() {
   const out0 = $('.hero .who-out');
   const h1 = $('.hero h1');
   const stagger = ['.hero .sub', '.hero .kv', '.hero .tui-row'];
-  $$('.type').forEach((el) => (el.textContent = ''));
+  $$('.type').forEach((el) => { el.textContent = ''; });
   await sleep(280);
   if (t0) await typeInto(t0, 'whoami', 30);
   await sleep(170);
@@ -115,7 +115,7 @@ function scrollspy() {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
-        tabs.forEach((tb) => tb.classList.remove('active'));
+        tabs.forEach((tb) => { tb.classList.remove('active'); });
         map[e.target.id] && map[e.target.id].classList.add('active');
       }
     });
@@ -149,10 +149,10 @@ function applyTheme(name) {
   if (!THEMES.includes(name)) return false;
   if (name === 'default') {
     delete document.body.dataset.theme;
-    try { localStorage.removeItem('theme'); } catch (e) { /* private mode */ }
+    try { localStorage.removeItem('theme'); } catch (_e) { /* private mode */ }
   } else {
     document.body.dataset.theme = name;
-    try { localStorage.setItem('theme', name); } catch (e) { /* private mode */ }
+    try { localStorage.setItem('theme', name); } catch (_e) { /* private mode */ }
   }
   return true;
 }
@@ -192,7 +192,7 @@ const cmdk = {
     out.push({ g: act, label: t('cmd.lang', 'Switch language'), hint: 'fr ↔ en', run: () => { window.location.href = CFG.altUrl; } });
     const c = CFG.contact || {};
     const email = deob(c.emailEnc || '');
-    if (email) out.push({ g: act, label: t('cmd.email', 'Email'), hint: email, run: () => { window.location.href = 'mailto:' + email; } });
+    if (email) out.push({ g: act, label: t('cmd.email', 'Email'), hint: email, run: () => { window.location.href = `mailto:${email}`; } });
     if (c.linkedin) out.push({ g: act, label: t('cmd.linkedin', 'LinkedIn'), hint: c.linkedinLabel || '', run: open(c.linkedin) });
     if (c.github) out.push({ g: act, label: t('cmd.github', 'GitHub'), hint: c.githubLabel || '', run: open(c.github) });
     this.items = out;
@@ -214,7 +214,7 @@ const cmdk = {
     if (raw.startsWith(':')) {
       return (raw === ':help' || raw === ':h') ? this.helpRows : [];
     }
-    const list = raw ? this.items.filter((c) => (c.label + ' ' + c.hint + ' ' + c.g).toLowerCase().includes(raw)) : this.items;
+    const list = raw ? this.items.filter((c) => (`${c.label} ${c.hint} ${c.g}`).toLowerCase().includes(raw)) : this.items;
     return list.map((c, i) => ({ ...c, _i: i }));
   },
 
@@ -255,7 +255,7 @@ const cmdk = {
 
   setActive(i) {
     this.active = i;
-    $$('#cmdk-list .cmdk-item').forEach((el) => el.classList.toggle('on', el.dataset.i === String(i)));
+    $$('#cmdk-list .cmdk-item').forEach((el) => { el.classList.toggle('on', el.dataset.i === String(i)); });
   },
 
   open(seed = '') {
@@ -309,8 +309,8 @@ const cmdk = {
     const cs = cmd.match(/^:colo(?:rscheme)?\b\s*(\S*)$/);
     if (cs) {
       const name = cs[1];
-      if (!name) { say('colorscheme: ' + THEMES.join(' ')); return; }
-      if (applyTheme(name)) say(':colorscheme ' + name);
+      if (!name) { say(`colorscheme: ${THEMES.join(' ')}`); return; }
+      if (applyTheme(name)) say(`:colorscheme ${name}`);
       else say(t('cmd.e185', 'E185: Cannot find color scheme ') + name);
       return;
     }
@@ -382,15 +382,15 @@ function initStatusbar() {
     const s = window.getSelection();
     const txt = s ? s.toString().trim() : '';
     let inUI = false;
-    if (txt && s && s.anchorNode) {
+    if (txt && s?.anchorNode) {
       const el = s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode.parentElement;
-      if (el && el.closest('#cmdk, #contact-modal-panel')) inUI = true;
+      if (el?.closest('#cmdk, #contact-modal-panel')) inUI = true;
     }
     visualMode = !!txt && !inUI;
     updateMode();
   });
   document.addEventListener('focusin', (e) => {
-    insertMode = !!(e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'));
+    insertMode = !!(e.target?.closest?.('input,textarea,select,[contenteditable]'));
     updateMode();
   });
   document.addEventListener('focusout', () => { insertMode = false; updateMode(); });
@@ -414,7 +414,7 @@ function initStatusbar() {
     if (!Number.isNaN(seconds)) relDate.textContent = relativeTime(seconds);
   }
   const year = $('[data-year]');
-  if (year) year.textContent = '© ' + new Date().getFullYear();
+  if (year) year.textContent = `© ${new Date().getFullYear()}`;
 
   // Live clock (Europe/Zurich), tmux-style status bar segment.
   const clock = $('[data-clock]');
@@ -438,8 +438,8 @@ function initContactRows() {
     if (row.dataset.email !== undefined) {
       value = deob(row.dataset.email);
       const a = $('a', row);
-      a.href = 'mailto:' + value;
-      a.textContent = '"' + value + '"';
+      a.href = `mailto:${value}`;
+      a.textContent = `"${value}"`;
       row.hidden = false;
     }
     const btn = $('.cp', row);
@@ -455,10 +455,10 @@ function initContactRows() {
 }
 
 function initDialogs() {
-  $$('[data-cmdk-open]').forEach((el) => el.addEventListener('click', () => cmdk.open()));
-  $$('[data-cmdk-toggle]').forEach((el) => el.addEventListener('click', () => cmdk.toggle()));
-  $$('[data-cmdk-close]').forEach((el) => el.addEventListener('click', () => cmdk.close()));
-  $$('[data-contact-close]').forEach((el) => el.addEventListener('click', () => contact.close()));
+  $$('[data-cmdk-open]').forEach((el) => { el.addEventListener('click', () => cmdk.open()); });
+  $$('[data-cmdk-toggle]').forEach((el) => { el.addEventListener('click', () => cmdk.toggle()); });
+  $$('[data-cmdk-close]').forEach((el) => { el.addEventListener('click', () => cmdk.close()); });
+  $$('[data-contact-close]').forEach((el) => { el.addEventListener('click', () => contact.close()); });
   $$('[data-contact-open]').forEach((el) => {
     el.setAttribute('aria-haspopup', 'dialog');
     el.addEventListener('click', (e) => { e.preventDefault(); contact.open(); });
@@ -481,7 +481,7 @@ function initDialogs() {
   // Without JavaScript the contact Form posts a full page: its confirmation or
   // its errors come back on a fresh load, and the modal opens itself over them.
   const modal = document.getElementById('contact-modal');
-  if (modal && modal.hasAttribute('data-contact-autoopen')) contact.open();
+  if (modal?.hasAttribute('data-contact-autoopen')) contact.open();
 }
 
 // The message's character counter, kept in step on typing and on reset.
@@ -505,7 +505,7 @@ initContactForm();
 
 // ⌘K is Mac-only; the binding accepts Ctrl too, so show "Ctrl K" off Mac.
 {
-  const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  const plat = (navigator.userAgentData?.platform) || navigator.platform || '';
   if (!/mac/i.test(plat)) {
     document.querySelectorAll('kbd.kmod').forEach((k) => { k.textContent = 'Ctrl K'; });
   }
@@ -528,7 +528,7 @@ document.addEventListener('keydown', (e) => {
   // shiftKey is allowed (':' needs Shift on many layouts); meta/ctrl/alt are not.
   if (e.key === ':' && !e.metaKey && !e.ctrlKey && !e.altKey) {
     const tgt = e.target;
-    if (tgt && tgt.closest && (tgt.matches('input,textarea,select') || tgt.closest('[contenteditable]'))) return;
+    if (tgt?.closest && (tgt.matches('input,textarea,select') || tgt.closest('[contenteditable]'))) return;
     if (cmdk.isOpen || contact.isOpen) return;
     e.preventDefault();
     cmdk.open(':');

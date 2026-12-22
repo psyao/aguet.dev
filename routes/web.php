@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 use Psyao\Kami\Content\SiteSettings;
 use Psyao\Kami\Facades\Kami;
+use Psyao\Kami\Media\Media;
 
 /*
 | The one-page Site is served by Kami: its Home Page at "/" and its English
@@ -18,7 +21,11 @@ Route::permanentRedirect('/{locale}', '/en')->where('locale', '(?!en)[Ee][Nn]');
 // Conversion of the Site settings' Social image, read at each request as its URL changes.
 Route::get('/storage/media/{ulid}/aguet-dev-1200.webp', function (): RedirectResponse {
     // An image with no `kami-social` Conversion, an SVG for one, has no card to point to.
-    $url = rescue(fn (): ?string => SiteSettings::entry()?->default_social_image?->url('kami-social'), report: false);
+    $url = rescue(function (): ?string {
+        $image = SiteSettings::entry()?->getAttribute('default_social_image');
+
+        return $image instanceof Media ? $image->url('kami-social') : null;
+    }, report: false);
 
     abort_if($url === null, 404);
 

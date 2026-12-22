@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications\Channels;
 
+use App\Notifications\ContactMessageReceived;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -25,7 +28,7 @@ class KChatChannel
             throw new RuntimeException('kChat webhook URL is missing or invalid.');
         }
 
-        /** @var KChatMessage $message */
+        /** @var ContactMessageReceived $notification The only notification sent through this channel. */
         $message = $notification->toKChat($notifiable);
 
         try {
@@ -42,14 +45,14 @@ class KChatChannel
             // Connection/timeout/TLS errors (ConnectionException) carry the
             // URL/host in their message — never re-expose it. Keep only the
             // exception class as a hint.
-            throw new RuntimeException('kChat webhook request failed: '.class_basename($e));
+            throw new RuntimeException('kChat webhook request failed: ' . class_basename($e));
         }
 
         if ($response->failed()) {
             // Carry status + a short body excerpt for diagnosis — never the URL.
             throw new RuntimeException(
-                'kChat webhook returned HTTP '.$response->status().': '
-                .substr((string) $response->body(), 0, 200)
+                'kChat webhook returned HTTP ' . $response->status() . ': '
+                . substr((string) $response->body(), 0, 200)
             );
         }
     }

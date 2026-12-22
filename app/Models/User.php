@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -22,7 +24,11 @@ use Psyao\Kami\Users\KamiUser;
 class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, KamiUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasKamiMfa, HasKamiRoles, Notifiable;
+    use HasFactory;
+
+    use HasKamiMfa;
+    use HasKamiRoles;
+    use Notifiable;
 
     /** Only a User holding a Kami Role gets into the Admin. */
     public function canAccessPanel(Panel $panel): bool

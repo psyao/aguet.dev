@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 $inlineMarkdown = '*word* = green accent · **word** = bold.';
 
 return [
@@ -7,7 +9,7 @@ return [
         'label' => 'Home page',
         'plural' => 'Home',
         'fields' => [
-            'hero_title' => ['label' => 'Title', 'help' => $inlineMarkdown.' A newline = a line break.'],
+            'hero_title' => ['label' => 'Title', 'help' => $inlineMarkdown . ' A newline = a line break.'],
             'hero_subtitle' => ['label' => 'Subtitle', 'help' => $inlineMarkdown],
             'hero_role' => ['label' => 'Role (« whoami » line)'],
             'hero_location' => ['label' => 'Location'],

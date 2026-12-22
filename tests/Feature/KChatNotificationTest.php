@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Forms\ContactForm;
 use App\Notifications\Channels\KChatChannel;
 use App\Notifications\ContactMessageReceived;
@@ -72,6 +74,7 @@ it('redacts the url when the request throws a connection error', function () {
         sendCard('https://secret.test/hook');
         $this->fail('Expected the channel to throw.');
     } catch (Throwable $e) {
-        expect($e->getMessage())->not->toContain('secret.test');
+        expect($e->getMessage())->not->toContain('secret.test')
+            ->and($e->getPrevious())->toBeNull();
     }
 });

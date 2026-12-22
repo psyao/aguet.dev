@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\User;
@@ -18,7 +20,7 @@ class AdminUserSeeder extends Seeder
         $email = config('aguet.admin.email');
         $password = config('aguet.admin.password');
 
-        if (! $email || ! $password) {
+        if (! $email || ! is_string($password) || $password === '') {
             $this->command?->warn('AdminUserSeeder skipped: set ADMIN_EMAIL and ADMIN_PASSWORD in .env.');
 
             return;

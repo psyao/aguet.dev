@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\ContentTypes;
 
 use App\Models\Project as ProjectEntry;

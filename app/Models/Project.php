@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Support\Str;
@@ -11,7 +13,9 @@ class Project extends Entry
     /** The card's « ~/projects/<legend> »: its directory, else its title as a slug. */
     public function legend(): string
     {
-        return $this->getAttribute('directory') ?: Str::slug($this->title);
+        $directory = $this->getAttribute('directory');
+
+        return is_string($directory) && $directory !== '' ? $directory : Str::slug((string) $this->title);
     }
 
     /** Host shown on the project card, derived from the website (e.g. "cvci.ch"). */
@@ -19,7 +23,7 @@ class Project extends Entry
     {
         $website = $this->getAttribute('website');
 
-        if (! $website) {
+        if (! is_string($website) || $website === '') {
             return null;
         }
 

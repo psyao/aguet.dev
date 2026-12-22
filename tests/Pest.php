@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\ContentTypes\Home;
 use Database\Seeders\HomeSeeder;
 use Illuminate\Support\Facades\Artisan;

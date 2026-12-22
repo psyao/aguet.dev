@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Notifications;
 
 use App\Forms\ContactForm;
@@ -19,7 +21,7 @@ use Psyao\Kami\Forms\SubmissionReceived;
  */
 class ContactMessageReceived extends Notification
 {
-    public function __construct(private ContactForm $form, private Submission $submission) {}
+    public function __construct(private readonly ContactForm $form, private readonly Submission $submission) {}
 
     /** @return list<string> */
     public function via(object $notifiable): array
@@ -31,21 +33,26 @@ class ContactMessageReceived extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new SubmissionReceived($this->form, $this->submission))->toMail($notifiable);
+        return new SubmissionReceived($this->form, $this->submission)->toMail($notifiable);
     }
 
     public function toKChat(object $notifiable): KChatMessage
     {
-        $data = $this->submission->data;
-
         return (new KChatMessage)
             ->title('New contact message')
             ->color('#3ecf8e')
             ->link('Open in the admin', route('filament.admin.resources.submissions.view', $this->submission))
-            ->body(Str::limit((string) ($data['message'] ?? ''), 500))
-            ->field('Subject', (string) ($data['subject'] ?? ''))
-            ->field('From', (string) ($data['email'] ?? ''))
-            ->field('Application', (string) config('app.name'))
+            ->body(Str::limit($this->submitted('message'), 500))
+            ->field('Subject', $this->submitted('subject'))
+            ->field('From', $this->submitted('email'))
+            ->field('Application', config()->string('app.name'))
             ->field('Environment', app()->environment());
+    }
+
+    private function submitted(string $field): string
+    {
+        $value = $this->submission->data[$field] ?? null;
+
+        return is_string($value) ? $value : '';
     }
 }

@@ -322,6 +322,7 @@ main{padding:0 0 30px}
    it takes no room until the script or the page fills it. */
 .cf-status:empty{margin:0}
 .cf-status:focus{outline:none}
+/* biome-ignore lint/suspicious/noDuplicateProperties: the first content is the fallback for browsers without alternative text */
 .cf-status:not(:empty)::before{content:'$';content:'$' / '';margin-right:6px;user-select:none}
 .cf-status.is-error{color:var(--color-danger)}
 

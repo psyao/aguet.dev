@@ -11,9 +11,11 @@
     },
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "lint": "biome lint --error-on-warnings"
     },
     "devDependencies": {
+        "@biomejs/biome": "2.6.11",
         "@tailwindcss/vite": "^4.3.3",
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",

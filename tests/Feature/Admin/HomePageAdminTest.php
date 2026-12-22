@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\ContentTypes\Home;
 use App\Models\User;
 use Database\Seeders\HomeSeeder;

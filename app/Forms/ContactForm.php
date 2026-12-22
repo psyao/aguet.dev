@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Forms;
 
 use App\ContentTypes\Home;
 use App\Notifications\ContactMessageReceived;
 use App\Rules\Turnstile;
-use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;
 use Psyao\Kami\Content\Entry;
 use Psyao\Kami\Forms\Form;
@@ -34,9 +35,9 @@ final class ContactForm extends Form
     public function rules(): array
     {
         return [
-            'subject' => ['required', 'string', 'max:'.self::MAX_SUBJECT],
-            'email' => ['required', 'email:rfc', 'max:'.self::MAX_EMAIL],
-            'message' => ['required', 'string', 'max:'.self::MAX_MESSAGE],
+            'subject' => ['required', 'string', 'max:' . self::MAX_SUBJECT],
+            'email' => ['required', 'email:rfc', 'max:' . self::MAX_EMAIL],
+            'message' => ['required', 'string', 'max:' . self::MAX_MESSAGE],
         ];
     }
 
@@ -57,8 +58,8 @@ final class ContactForm extends Form
         }
 
         return ['cf-turnstile-response' => [new Turnstile(
-            config('services.turnstile.secret_key'),
-            (string) parse_url(config('app.url'), PHP_URL_HOST),
+            config()->string('services.turnstile.secret_key'),
+            (string) parse_url(config()->string('app.url'), PHP_URL_HOST),
             __('site.contact.form.turnstile'),
         )]];
     }
@@ -76,9 +77,9 @@ final class ContactForm extends Form
      */
     public function recipients(): array
     {
-        $email = Entry::query()->ofType(Home::class)->withUnpublished()->first()?->contact_email;
+        $email = Entry::query()->ofType(Home::class)->withUnpublished()->first()?->getAttribute('contact_email');
 
-        return filled($email) ? [$email] : [];
+        return is_string($email) && filled($email) ? [$email] : [];
     }
 
     public function replyTo(): string
@@ -86,7 +87,7 @@ final class ContactForm extends Form
         return 'email';
     }
 
-    public function notification(Submission $submission): Notification
+    public function notification(Submission $submission): ContactMessageReceived
     {
         return new ContactMessageReceived($this, $submission);
     }
