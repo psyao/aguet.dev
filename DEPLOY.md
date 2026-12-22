@@ -9,7 +9,7 @@ Drop these files into any Laravel repo, set a handful of secrets, do a one-time 
 ```
 .github/
 ├── workflows/
-│   └── deploy.yml        Deploy workflow — build → deploy → notify
+│   └── deploy.yml        Deploy workflow — gate → build → deploy → notify
 └── actions/
     ├── setup-stack/      Composite: PHP + Node/pnpm setup, install, audit, build
     └── notify-kchat/     Composite: chat webhook notification
@@ -21,11 +21,12 @@ scripts/
 
 ## How it works
 
-A push to `main` runs the deploy workflow as **three jobs** in sequence:
+A push to `main` runs the deploy workflow as **four jobs** in sequence:
 
-1. **`build`** — installs PHP and JS dependencies, audits them, builds the front-end assets, and packages the deployable files into an artifact. This job runs **all third-party/dependency code**, and holds **no** secrets (every dependency, Kami included, comes from public registries).
-2. **`deploy`** — downloads the artifact, generates `.env`, rsyncs to the server, and runs `scripts/deploy.sh`. This job holds the **high-value** secrets (the SSH key, and a secrets-manager token if used) but runs **no** dependency code.
-3. **`notify`** — always runs; reports overall success/failure (across both build and deploy) to a chat webhook.
+1. **`gate`** — skips the run when its commit is no longer the tip of `main`, so an older commit never deploys over a newer one. Runs wait their turn in one queue.
+2. **`build`** — installs PHP and JS dependencies, audits them, builds the front-end assets, and packages the deployable files into an artifact. This job runs **all third-party/dependency code**, and holds **no** secrets (every dependency, Kami included, comes from public registries).
+3. **`deploy`** — downloads the artifact, generates `.env`, rsyncs to the server, and runs `scripts/deploy.sh`. This job holds the **high-value** secrets (the SSH key, and a secrets-manager token if used) but runs **no** dependency code.
+4. **`notify`** — runs unless the gate skipped the commit; reports overall success/failure (across both build and deploy) to a chat webhook.
 
 **What gets deployed:** app code, compiled assets, `scripts/deploy.sh`, and a fresh `.env`. `vendor/` and `storage/` are **never** rsynced — `vendor/` is rebuilt on the server by `deploy.sh`, and `storage/` holds server-side state (uploads, logs, sessions) that must survive deploys.
 
@@ -145,8 +146,12 @@ The pipeline is built to limit the blast radius of a supply-chain compromise (a 
 
 ### Monitoring
 
-- **GitHub Actions** → the Deploy workflow, with per-job logs (build / deploy / notify).
-- **Chat webhook** — notification on every run, success or failure.
+- **GitHub Actions** → the Deploy workflow, with per-job logs (gate / build / deploy / notify).
+- **Chat webhook** — notification on every run, success or failure, except a commit the gate skipped.
+
+### Rolling back
+
+Revert the commit on `main`. Re-running an older Deploy run no longer works: the gate skips it.
 
 ### Recovery from a failed deploy
 
