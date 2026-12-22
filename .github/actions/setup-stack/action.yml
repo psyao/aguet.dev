@@ -39,7 +39,7 @@ runs:
     - name: Install pnpm
       uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No `version:` on purpose — it is read from the "packageManager" field in
-      # package.json. Set e.g. "packageManager": "pnpm@11.x.y" so local and CI use
+      # package.json. Set e.g. "packageManager": "pnpm@12.x.y" so local and CI use
       # the identical pnpm. (Without that field, action-setup requires a version input.)
 
     - name: Setup Node.js

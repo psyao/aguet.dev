@@ -8,7 +8,7 @@ on:
 
 # Run Node-based actions on the runner's Node 24 runtime instead of the
 # default Node 20. pnpm/action-setup's self-installer runs on the action
-# runtime, and pnpm 11 requires Node >= 22.13.
+# runtime, and pnpm 11 and later require Node >= 22.13.
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
