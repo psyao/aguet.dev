@@ -4,7 +4,7 @@ set -euo pipefail   # exit on error, treat unset vars as errors, catch pipe fail
 # Replaces the local database and storage/app with a snapshot taken by
 # scripts/backup.sh — the latest one, or the folder given as the first argument.
 # Every user signs in afterwards with their email and `password`, with no second
-# factor: so a restore cannot prove that the MFA survives the Switch-over.
+# factor: so a restore cannot prove that the MFA works.
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$APP_DIR"
@@ -39,13 +39,10 @@ gunzip -c "$SNAPSHOT/db.sql.gz" | sed '/^\/\*M!999999/d' | MYSQL_PWD="$(dotenv D
 # The branch may be ahead of production.
 php artisan migrate --force
 
-# Velox kept the second factor on `users`, Kami keeps it in `kami_user_mfa`.
 php artisan tinker --execute '
     DB::table("users")->update([
         "password" => Hash::make("password"),
         "remember_token" => null,
-        "app_authentication_secret" => null,
-        "app_authentication_recovery_codes" => null,
     ]);
     if (Schema::hasTable("kami_user_mfa")) {
         DB::table("kami_user_mfa")->delete();

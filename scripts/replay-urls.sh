@@ -2,18 +2,14 @@
 set -euo pipefail   # exit on error, treat unset vars as errors, catch pipe failures
 
 # Replays aguet.dev's public URL inventory (#28 decision 6) against a base URL,
-# e.g. `scripts/replay-urls.sh http://aguet-rehearsal.test` on a rehearsal of the
-# Switch-over, or `scripts/replay-urls.sh https://aguet.dev` right after its `up`.
-# Each line: path, then the expected "status Location" as one extended glob, the
+# e.g. `scripts/replay-urls.sh https://aguet.test` on a restored snapshot, or
+# `scripts/replay-urls.sh https://aguet.dev` after a deploy.
+# Each line: path, then the expected "status Location" as one glob, the
 # Location relative to the base (`-` for none). Redirects are not followed. Every
 # URL is replayed; exits 1 if any differs.
 #
-# Velox's social image answers 200 while its file is still served from
-# public/storage, then the 301 to Kami's Conversion once the Velox cleanup
-# (#28 decision 7) deletes it. Pass the site's own APP_URL, scheme included: Kami
-# redirects to it.
-
-shopt -s extglob
+# The old social image, still in shared links, answers a 301 to Kami's Conversion.
+# Pass the site's own APP_URL, scheme included: Kami redirects to it.
 
 BASE="${1:-}"
 if [[ -z "$BASE" ]]; then
@@ -32,7 +28,7 @@ INVENTORY='
 /robots.txt                                                     200 -
 /up                                                             200 -
 /une-page-absente                                               404 -
-/storage/media/01m5pgcpaafgk30py2pce8c412/aguet-dev-1200.webp   @(200 -|301 /media/*)
+/storage/media/01m5pgcpaafgk30py2pce8c412/aguet-dev-1200.webp   301 /media/*
 '
 
 FAILED=0

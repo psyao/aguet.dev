@@ -6,9 +6,9 @@ set -euo pipefail   # exit on error, treat unset vars as errors, catch pipe fail
 # to load locally. Runs on your machine, never on the server: it reaches
 # production through the `tsumigeya` SSH alias (aguet.dev shares its Infomaniak
 # account) and reads the database credentials from the server's own .env, so no
-# production secret is written here. Taken right before the Switch-over, the
-# snapshot is both its backup and the fixture of its rehearsals: keep a copy off
-# this machine too.
+# production secret is written here. Before a one-way migration, the snapshot is
+# both its backup and the fixture of its rehearsal: keep a copy off this machine
+# too.
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$APP_DIR"
@@ -21,8 +21,7 @@ if [[ -z "$PRODUCTION_PATH" ]]; then
     exit 1
 fi
 
-# How many snapshots survive a pull, oldest dropped first: enough to hold the
-# Switch-over's until the Velox cleanup, a week after it.
+# How many snapshots survive a pull, oldest dropped first.
 KEEP=10
 
 # Oldest first. Timestamped names sort chronologically; a `.partial` left by a

@@ -36,7 +36,7 @@ final class Project extends ContentType
             Textarea::make('summary')->inlineMarkdown(),
             Url::make('website')->shared(),
             Boolean::make('featured')->shared(),
-            // The card's « ~/projects/<directory> » legend, one for every Locale: Velox's slug, as the type has none.
+            // The card's « ~/projects/<directory> » legend, one for every Locale, as the type has no slug.
             Text::make('directory')->shared(),
             Terms::make('tags')->of(Tag::class),
         ];
