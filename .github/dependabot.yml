@@ -1,0 +1,17 @@
+# GitHub Actions only: Composer and pnpm updates stay manual, since the visual
+# suite runs locally and a merge to main deploys.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # "/" covers .github/workflows; composite actions have to be listed.
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: chore
+      include: scope
