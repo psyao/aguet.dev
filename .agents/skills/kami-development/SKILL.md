@@ -32,7 +32,7 @@ Each task has one guide, the source of truth: open it before acting, and follow 
 | Trash or restore Entries (`TrashEntry`, `RestoreEntry`) | `vendor/psyao/kami/docs/guide/content-types.md#the-trash` |
 | Act on selected rows, or add a row, header or bulk action of your own writing through a core action | `vendor/psyao/kami/docs/guide/content-types.md#your-own-actions` |
 | React to content changes with Content events | `vendor/psyao/kami/docs/guide/publishing.md#reacting-to-content` |
-| Store or delete an image or a document (`SaveMedia`, `DeleteMedia`), write its alt text, change what the library accepts, or pre-generate and prune Conversions (`kami:media:warm`, `kami:media:prune`) | `vendor/psyao/kami/docs/guide/media.md` |
+| Store or delete an image or a document (`SaveMedia`, `DeleteMedia`), write its alt text, set its Focal point, file it in nested Media Folders (`SaveMediaFolder`, `DeleteMediaFolder`, the `MediaFolder` model), change what the library accepts, or pre-generate and prune Conversions (`kami:media:warm`, `kami:media:prune`) | `vendor/psyao/kami/docs/guide/media.md` |
 | Declare a Menu (`kami.menus`, `kami-menus` labels), render it (`<x-kami::menu>`, `Kami::menu()`), or write its items from code (`SaveMenuItem`, `MoveMenuItem`, `DeleteMenuItem`) | `vendor/psyao/kami/docs/guide/menus.md` |
 | Redirect an old address, a WordPress `?p=` link or gone content (`SaveRedirect`, `DeleteRedirect`, the `Redirect` model) | `vendor/psyao/kami/docs/guide/redirects.md` |
 | Add a Locale, or understand Translations, Fallback and `lang` | `vendor/psyao/kami/docs/guide/multilingual.md` |
