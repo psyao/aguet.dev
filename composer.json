@@ -10,7 +10,7 @@
         "filament/filament": "^5.10",
         "laravel/framework": "^13.37",
         "laravel/tinker": "^3.0",
-        "psyao/kami": "^0.10.3"
+        "psyao/kami": "^0.11.0"
     },
     "require-dev": {
         "driftingly/rector-laravel": "^2.7",

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1bbcd8794fa38afe8b20938a196e17ac",
+    "content-hash": "1cdc9a9107ebab16c0228c9a363d1b00",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5133,16 +5133,16 @@
         },
         {
             "name": "psyao/kami",
-            "version": "v0.10.7",
+            "version": "v0.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psyao/kami.git",
-                "reference": "682649cc64adaf73cf487da6b45b2cb76a1826b4"
+                "reference": "4811108b98f01294545a189a0380b07800613e96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psyao/kami/zipball/682649cc64adaf73cf487da6b45b2cb76a1826b4",
-                "reference": "682649cc64adaf73cf487da6b45b2cb76a1826b4",
+                "url": "https://api.github.com/repos/psyao/kami/zipball/4811108b98f01294545a189a0380b07800613e96",
+                "reference": "4811108b98f01294545a189a0380b07800613e96",
                 "shasum": ""
             },
             "require": {
@@ -5205,8 +5205,8 @@
                 "issues": "https://github.com/psyao/kami/issues",
                 "source": "https://github.com/psyao/kami"
             },
-            "time": "2026-12-22T11:57:50+00:00",
-            "published-time": "2026-12-22T11:58:09+00:00"
+            "time": "2026-12-23T16:37:33+00:00",
+            "published-time": "2026-12-23T16:37:54+00:00"
         },
         {
             "name": "ramsey/collection",
