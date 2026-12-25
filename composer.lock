@@ -5133,16 +5133,16 @@
         },
         {
             "name": "psyao/kami",
-            "version": "v0.12.1",
+            "version": "v0.12.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psyao/kami.git",
-                "reference": "83cb6cb65abdc9a67c5cec4f6b82ce53f61ddc8c"
+                "reference": "bdc425393ed53466b54f85f672604937c6c09c5e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psyao/kami/zipball/83cb6cb65abdc9a67c5cec4f6b82ce53f61ddc8c",
-                "reference": "83cb6cb65abdc9a67c5cec4f6b82ce53f61ddc8c",
+                "url": "https://api.github.com/repos/psyao/kami/zipball/bdc425393ed53466b54f85f672604937c6c09c5e",
+                "reference": "bdc425393ed53466b54f85f672604937c6c09c5e",
                 "shasum": ""
             },
             "require": {
@@ -5205,8 +5205,8 @@
                 "issues": "https://github.com/psyao/kami/issues",
                 "source": "https://github.com/psyao/kami"
             },
-            "time": "2026-12-24T20:11:46+00:00",
-            "published-time": "2026-12-24T20:12:03+00:00"
+            "time": "2026-12-25T10:40:50+00:00",
+            "published-time": "2026-12-25T10:41:14+00:00"
         },
         {
             "name": "ramsey/collection",
