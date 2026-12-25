@@ -102,13 +102,6 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
-        },
-        "policy": {
-            "advisories": {
-                "ignore-id": {
-                    "PKSA-fzw3-cjhk-3239": "No spreadsheet is read here: psyao/kami#747"
-                }
-            }
         }
     },
     "minimum-stability": "stable",
