@@ -244,20 +244,11 @@ jobs:
           egress-policy: audit
           disable-sudo: true
 
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Notify Kchat
-        uses: ./.github/actions/notify-kchat
+        uses: psyao/notify-kchat@bce383ec91f8090bbcc9d23cc7f96138b3f31149 # v1.0.1
         with:
           title: ${{ (needs.build.result == 'success' && needs.deploy.result == 'success') && '✅ Deploy successful' || '❌ Deploy failed' }}
           color: ${{ (needs.build.result == 'success' && needs.deploy.result == 'success') && '#36a64f' || '#e01e5a' }}
           sha: ${{ github.event.workflow_run.head_sha }}
-          branch: ${{ github.event.workflow_run.head_branch }}
-          repo: ${{ github.repository }}
-          run_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          commit_url: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.event.workflow_run.head_sha }}
           webhook_url: ${{ secrets.KCHAT_WEBHOOK_URL }}
           context: production

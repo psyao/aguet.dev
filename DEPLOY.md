@@ -11,8 +11,7 @@ Drop these files into any Laravel repo, set a handful of secrets, do a one-time 
 ├── workflows/
 │   └── deploy.yml        Deploy workflow — gate → build → deploy → notify
 └── actions/
-    ├── setup-stack/      Composite: PHP + Node/pnpm setup, install, audit, build
-    └── notify-kchat/     Composite: chat webhook notification
+    └── setup-stack/      Composite: PHP + Node/pnpm setup, install, audit, build
 scripts/
 └── deploy.sh             Server-side release script — runs after rsync
 ```
@@ -60,7 +59,7 @@ These are the platform facts the pipeline is built around — useful to understa
 | **PHP version** | `setup-stack/action.yml`, `deploy.sh`, `DEPLOY_PHP_BIN` var | Match your target PHP (this repo uses 8.5). Keep all three in sync. |
 | **rsync include list** | `deploy.yml` → *Sync files* | The `--include=` list is the standard Laravel tree. Add/remove top-level paths your app ships. The trailing `--exclude='*'` is what protects server-side `vendor/` and `storage/` from `--delete` — keep it. |
 | **`.env` source** | `deploy.yml` → *Generate .env* | Template uses **Doppler** (`doppler secrets download`). If you don't use Doppler, replace this step — e.g. compose `.env` from GitHub secrets, or decrypt a committed `.env` via `php artisan env:decrypt`. The `.env` must end up in `release/.env` before the rsync. |
-| **Notifications** | `deploy.yml` → `notify` job + `notify-kchat` | Template posts to **Kchat** (Infomaniak chat). Swap the composite for Slack/Discord/etc., or remove the `notify` job entirely. |
+| **Notifications** | `deploy.yml` → `notify` job | Template posts to **Kchat** (Infomaniak chat) through [psyao/notify-kchat](https://github.com/psyao/notify-kchat). Swap the action for Slack/Discord/etc., or remove the `notify` job entirely. |
 | **pnpm version** | `package.json` `packageManager` field | Set e.g. `"packageManager": "pnpm@12.x.y"`. `setup-stack` reads it (no `version:` is hardcoded). |
 | **Node version** | `.node-version` | Read by both `ci.yml` and `setup-stack/action.yml`. |
 | **CI gating** | `deploy.yml` `on:` | Template triggers on every push to `main` and relies on branch protection (see note below). |
