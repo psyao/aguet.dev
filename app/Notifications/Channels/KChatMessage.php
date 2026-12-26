@@ -7,7 +7,7 @@ namespace App\Notifications\Channels;
 /**
  * Fluent builder for a kChat (Mattermost incoming-webhook) "attachment" card.
  * Mirrors the Slack-style payload the build pipeline posts
- * (.github/actions/notify-kchat/action.yml): {attachments: [{color, title, fields, text}]}.
+ * (psyao/notify-kchat): {attachments: [{color, title, fields, text}]}.
  *
  * Visitor-supplied values (subject, from, body) are UNTRUSTED. Mattermost renders
  * Markdown and @mentions, so field()/body() neutralize them: standalone @mentions
